@@ -481,6 +481,16 @@ def main(fecha=None):
                 res.append(x)
         return res
 
+    # diagnóstico de las cuotapartes bajadas por fecha (para verificar el backfill 7/30 días)
+    S["diagnostico_fci"] = {}
+    for t in ("mercadoDinero", "rentaFija"):
+        for n in (7, 30):
+            rr = raw.get(f"fci_{t}_d{n}") or {}
+            dd = ok(raw, f"fci_{t}_d{n}") or []
+            S["diagnostico_fci"][f"{t}_d{n}"] = {
+                "fecha_pedida": rr.get("fecha_pedida"), "registros": len(dd) if isinstance(dd, list) else str(type(dd)),
+                "fechas": sorted({str(x.get("fecha")) for x in dd if isinstance(x, dict)})[:5] if isinstance(dd, list) else None,
+                "muestra": dd[:1] if isinstance(dd, list) else str(dd)[:200]}
     mm = fci_rend("mercadoDinero")
     rf = fci_rend("rentaFija")
     fci = {"mm_pesos": seleccionar(mm, False), "mm_usd": seleccionar(mm, True),
