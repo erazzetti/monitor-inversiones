@@ -33,7 +33,7 @@ La caución neta rinde ~1,4 pp menos que el mejor money market. Con la comisión
 | MEP vs oficial | +2,0% | La restricción cruzada de 90 días bloquea el "rulo". |
 | MEP entre bonos (puntas) | −0,3% | Sin arbitraje entre AL30, GD30 y demás con precios de compra y venta. |
 | Cripto vs MEP | +4,7% | No incluye spreads ni comisiones de los exchanges. |
-| Ley NY vs ley Arg | AL rinde 1,1–2,7 pp más | El mayor spread está en AL30/GD30 (274 pb). |
+| Ley NY vs ley Arg | AL rinde 1,2–2,7 pp más | El mayor spread está en AL30/GD30 (274 pb). |
 
 ### Datos con salvedades
 - La caución usa la tasa de pases del BCRA porque BYMA no devolvió datos (domingo). En días hábiles se va a tomar de BYMA.
