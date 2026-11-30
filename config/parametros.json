@@ -1,0 +1,21 @@
+{
+  "_nota": "Costos de operar en Balanz (tarifario público, valores 'hasta'). Reemplazá por tu tarifa real. Porcentajes sobre el monto; se les suma IVA.",
+  "iva": 0.21,
+  "comisiones_balanz": {
+    "letras_pesos": 0.0010,
+    "letras_usd_compra": 0.0010,
+    "letras_usd_venta": 0.0050,
+    "bonos": 0.0050,
+    "caucion_colocadora_anual": 0.0200,
+    "derechos_mercado": 0.0001
+  },
+  "_caucion": "Balanz publica 'hasta 0,50% prorrateado cada 90 días' para caución colocadora: se modela como ~2% anual sobre el monto.",
+  "impuestos_persona_humana": {
+    "ganancias": "Exentos: intereses de plazo fijo (pesos y dólares desde 2026), títulos públicos (renta y compraventa), FCI abiertos con oferta pública. Cauciones: verificar con tu contador.",
+    "bienes_personales": "Exentos: depósitos en bancos locales y títulos públicos nacionales. FCI: exento solo si >=75% de la cartera es exenta. Dólares billete fuera del banco: gravados."
+  },
+  "cambiario": "Restricción cruzada (Com. A 8336): quien compra dólar oficial no puede operar MEP/CCL por 90 días corridos, y viceversa.",
+  "fci_destacados": ["Balanz"],
+  "fci_top_n": 6,
+  "pf_bancos": ["BANCO DE LA NACION ARGENTINA", "BANCO DE GALICIA Y BUENOS AIRES S.A.", "BANCO SANTANDER ARGENTINA S.A.", "BANCO BBVA ARGENTINA S.A.", "BANCO MACRO S.A.", "BANCO DE LA PROVINCIA DE BUENOS AIRES"]
+}
