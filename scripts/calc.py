@@ -472,12 +472,16 @@ def main(fecha=None):
     arb.append({"id": "blue_mep", "nombre": "Blue vs MEP", "valor": br["blue_vs_mep"], "nota": "Informal; no operable por canales regulados."})
     arb.append({"id": "cripto_mep", "nombre": "Cripto (USDT) vs MEP", "valor": br["cripto_vs_mep"],
                 "nota": "Incluye spreads de exchange y comisiones de on/off ramp, no modelados."})
-    meps = {k: v.get("mep") for k, v in bonos_fx.items() if v.get("mep")}
-    if len(meps) >= 2:
-        lo, hi = min(meps, key=meps.get), max(meps, key=meps.get)
-        arb.append({"id": "mep_entre_bonos", "nombre": "MEP implícito más barato vs más caro",
-                    "valor": r4(meps[hi] / meps[lo] - 1), "detalle": meps,
-                    "nota": f"Comprar dólares vía {lo} y venderlos vía {hi}; requiere liquidez en ambos bonos."})
+    compras = {k: v["mep_compra"] for k, v in bonos_fx.items() if v.get("mep_compra")}
+    ventas = {k: v["mep_venta"] for k, v in bonos_fx.items() if v.get("mep_venta")}
+    if compras and ventas:
+        lo, hi = min(compras, key=compras.get), max(ventas, key=ventas.get)
+        bruto = ventas[hi] / compras[lo] - 1
+        arb.append({"id": "mep_entre_bonos", "nombre": f"MEP: comprar vía {lo}, vender vía {hi} (puntas)",
+                    "valor": r4(bruto), "costo_estimado": r4(4 * c_bono),
+                    "detalle": {"compra": compras, "venta": ventas},
+                    "nota": "Con precios de punta (compra en ask, venta en bid). Cuatro operaciones de bonos; "
+                            "positivo neto de costo solo si supera el costo estimado."})
     if l30 and best_pf:
         x = cerca(l30, 30)
         arb.append({"id": "lecap_vs_pf", "nombre": f"LECAP {x['ticker']} vs mejor plazo fijo 30d",
