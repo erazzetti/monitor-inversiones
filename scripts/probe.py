@@ -24,10 +24,14 @@ GET = {
     "data912_mep": "https://data912.com/live/mep",
     "data912_ccl": "https://data912.com/live/ccl",
     "data912_corp": "https://data912.com/live/arg_corp",
+    "data912_caucion": "https://data912.com/live/arg_cauciones",
+    "data912_caucion2": "https://data912.com/live/cauciones",
+    "data912_root": "https://data912.com/",
+    "data912_docs": "https://data912.com/openapi.json",
 }
 BYMA = "https://open.bymadata.com.ar/vanoms-be-core/rest/api/bymadata/free/"
 POST = {f"byma_{k}": BYMA + k for k in [
-    "cauciones", "short-term-government-bonds", "government-bonds", "lebacs",
+    "cauciones", "cauciones-seriales", "short-term-government-bonds", "government-bonds", "lebacs",
     "index-price", "public-bonds"]}
 BODY = {"excludeZeroPxAndQty": True, "T2": True, "T1": False, "T0": False,
         "Content-Type": "application/json"}
@@ -36,7 +40,7 @@ summary = {}
 def save(name, r):
     txt = r.text
     summary[name] = {"status": r.status_code, "len": len(txt)}
-    (OUT / f"{name}.txt").write_text(txt[:60000])
+    (OUT / f"{name}.txt").write_text(txt if name.startswith("bcra") else txt[:60000])
 
 for n, u in GET.items():
     try:
