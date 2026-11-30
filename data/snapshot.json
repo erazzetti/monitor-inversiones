@@ -1,6 +1,6 @@
 {
  "fecha": "2026-11-29",
- "generado_utc": "2026-11-30T01:02:42",
+ "generado_utc": "2026-11-30T01:17:09",
  "liquidacion": "2026-11-30",
  "dia_habil": false,
  "fuentes": {
@@ -795,7 +795,8 @@
      "dur_mod": 0.86,
      "vto": "2027-10-29",
      "volumen_ars": 10492461.0,
-     "flujos_verificados": false
+     "flujos_verificados": false,
+     "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
     },
     {
      "ticker": "AL29",
@@ -805,7 +806,8 @@
      "dur_mod": 1.08,
      "vto": "2029-07-09",
      "volumen_ars": 3668406.0,
-     "flujos_verificados": true
+     "flujos_verificados": true,
+     "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
     },
     {
      "ticker": "AL30",
@@ -815,7 +817,8 @@
      "dur_mod": 1.4,
      "vto": "2030-07-10",
      "volumen_ars": 190562347.0,
-     "flujos_verificados": true
+     "flujos_verificados": true,
+     "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
     },
     {
      "ticker": "AO28",
@@ -825,7 +828,8 @@
      "dur_mod": 1.5,
      "vto": "2028-10-31",
      "volumen_ars": 12259394.0,
-     "flujos_verificados": false
+     "flujos_verificados": false,
+     "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
     },
     {
      "ticker": "AN29",
@@ -835,7 +839,8 @@
      "dur_mod": 2.25,
      "vto": "2029-11-30",
      "volumen_ars": 1102029.0,
-     "flujos_verificados": false
+     "flujos_verificados": false,
+     "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
     },
     {
      "ticker": "GD29",
@@ -845,7 +850,8 @@
      "dur_mod": 1.11,
      "vto": "2029-07-09",
      "volumen_ars": 1609139.0,
-     "flujos_verificados": true
+     "flujos_verificados": true,
+     "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
     },
     {
      "ticker": "GD30",
@@ -855,7 +861,8 @@
      "dur_mod": 1.46,
      "vto": "2030-07-10",
      "volumen_ars": 8471566.0,
-     "flujos_verificados": true
+     "flujos_verificados": true,
+     "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
     }
    ]
   }
@@ -1196,7 +1203,8 @@
     "dur_mod": 0.86,
     "vto": "2027-10-29",
     "volumen_ars": 10492461.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
    },
    {
     "ticker": "AL29",
@@ -1206,7 +1214,8 @@
     "dur_mod": 1.08,
     "vto": "2029-07-09",
     "volumen_ars": 3668406.0,
-    "flujos_verificados": true
+    "flujos_verificados": true,
+    "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
    },
    {
     "ticker": "AL30",
@@ -1216,7 +1225,8 @@
     "dur_mod": 1.4,
     "vto": "2030-07-10",
     "volumen_ars": 190562347.0,
-    "flujos_verificados": true
+    "flujos_verificados": true,
+    "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
    },
    {
     "ticker": "AO28",
@@ -1226,7 +1236,8 @@
     "dur_mod": 1.5,
     "vto": "2028-10-31",
     "volumen_ars": 12259394.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
    },
    {
     "ticker": "AN29",
@@ -1236,27 +1247,41 @@
     "dur_mod": 2.25,
     "vto": "2029-11-30",
     "volumen_ars": 1102029.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+   },
+   {
+    "ticker": "AE38",
+    "ley": "Arg",
+    "precio_usd": 67.0,
+    "tir": 0.1553,
+    "dur_mod": 3.45,
+    "vto": "2038-01-09",
+    "volumen_ars": 9234974.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Verificado contra cronogramas publicados (Rava, PPI, iProfesional) al 29/11/2026."
    },
    {
     "ticker": "AL35",
     "ley": "Arg",
     "precio_usd": 64.04,
-    "tir": 0.1369,
-    "dur_mod": 3.02,
+    "tir": 0.1434,
+    "dur_mod": 4.41,
     "vto": "2035-07-09",
     "volumen_ars": 3892929.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
    },
    {
     "ticker": "AL41",
     "ley": "Arg",
     "precio_usd": 59.67,
-    "tir": 0.1319,
-    "dur_mod": 6.04,
+    "tir": 0.1438,
+    "dur_mod": 4.52,
     "vto": "2041-07-09",
     "volumen_ars": 2708248.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
    },
    {
     "ticker": "GD29",
@@ -1266,7 +1291,8 @@
     "dur_mod": 1.11,
     "vto": "2029-07-09",
     "volumen_ars": 1609139.0,
-    "flujos_verificados": true
+    "flujos_verificados": true,
+    "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
    },
    {
     "ticker": "GD30",
@@ -1276,47 +1302,52 @@
     "dur_mod": 1.46,
     "vto": "2030-07-10",
     "volumen_ars": 8471566.0,
-    "flujos_verificados": true
-   },
-   {
-    "ticker": "GD35",
-    "ley": "NY",
-    "precio_usd": 67.7,
-    "tir": 0.1189,
-    "dur_mod": 3.15,
-    "vto": "2035-07-09",
-    "volumen_ars": 11852992.0,
-    "flujos_verificados": false
+    "flujos_verificados": true,
+    "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
    },
    {
     "ticker": "GD38",
     "ley": "NY",
     "precio_usd": 73.26,
-    "tir": 0.1159,
-    "dur_mod": 4.05,
+    "tir": 0.1303,
+    "dur_mod": 3.7,
     "vto": "2038-01-09",
     "volumen_ars": 2942432.0,
-    "flujos_verificados": false
+    "flujos_verificados": true,
+    "fuente_flujos": "Verificado contra cronogramas publicados (Rava, PPI, iProfesional) al 29/11/2026."
+   },
+   {
+    "ticker": "GD35",
+    "ley": "NY",
+    "precio_usd": 67.7,
+    "tir": 0.131,
+    "dur_mod": 4.51,
+    "vto": "2035-07-09",
+    "volumen_ars": 11852992.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
    },
    {
     "ticker": "GD41",
     "ley": "NY",
     "precio_usd": 63.76,
-    "tir": 0.1211,
-    "dur_mod": 6.21,
+    "tir": 0.1294,
+    "dur_mod": 4.73,
     "vto": "2041-07-09",
     "volumen_ars": 2857437.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
    },
    {
     "ticker": "GD46",
     "ley": "NY",
     "precio_usd": 59.72,
-    "tir": 0.1443,
-    "dur_mod": 6.72,
+    "tir": 0.1151,
+    "dur_mod": 5.18,
     "vto": "2046-07-09",
     "volumen_ars": 501037.0,
-    "flujos_verificados": false
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
    }
   ]
  },
@@ -1394,17 +1425,28 @@
   },
   {
    "id": "mep_entre_bonos",
-   "nombre": "MEP implícito más barato vs más caro",
-   "valor": 0.0164,
+   "nombre": "MEP: comprar vía AL30, vender vía AL30 (puntas)",
+   "valor": -0.003,
+   "costo_estimado": 0.0246,
    "detalle": {
-    "AL30": 1656.92,
-    "GD30": 1651.48,
-    "AL29": 1664.43,
-    "GD29": 1678.61,
-    "AL35": 1656.31,
-    "GD35": 1664.55
+    "compra": {
+     "AL30": 1656.92,
+     "GD30": 1661.93,
+     "AL29": 1664.43,
+     "GD29": 1678.61,
+     "AL35": 1667.92,
+     "GD35": 1681.25
+    },
+    "venta": {
+     "AL30": 1651.98,
+     "GD30": 1638.46,
+     "AL29": 1644.96,
+     "GD29": 1589.22,
+     "AL35": 1648.32,
+     "GD35": 1651.87
+    }
    },
-   "nota": "Comprar dólares vía GD30 y venderlos vía GD29; requiere liquidez en ambos bonos."
+   "nota": "Con precios de punta (compra en ask, venta en bid). Cuatro operaciones de bonos; positivo neto de costo solo si supera el costo estimado."
   },
   {
    "id": "lecap_vs_pf",
@@ -1447,25 +1489,38 @@
   {
    "id": "ley_GD35/AL35",
    "nombre": "Ley NY vs ley Arg GD35/AL35",
-   "valor": 0.018,
+   "valor": 0.0124,
    "detalle": {
     "par": "GD35/AL35",
-    "tir_gd": 0.1189,
-    "tir_al": 0.1369,
-    "spread_al_menos_gd_pb": 180,
+    "tir_gd": 0.131,
+    "tir_al": 0.1434,
+    "spread_al_menos_gd_pb": 124,
     "precio_gd_sobre_al": 0.0572
+   },
+   "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
+  },
+  {
+   "id": "ley_GD38/AE38",
+   "nombre": "Ley NY vs ley Arg GD38/AE38",
+   "valor": 0.025,
+   "detalle": {
+    "par": "GD38/AE38",
+    "tir_gd": 0.1303,
+    "tir_al": 0.1553,
+    "spread_al_menos_gd_pb": 250,
+    "precio_gd_sobre_al": 0.0934
    },
    "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
   },
   {
    "id": "ley_GD41/AL41",
    "nombre": "Ley NY vs ley Arg GD41/AL41",
-   "valor": 0.0108,
+   "valor": 0.0144,
    "detalle": {
     "par": "GD41/AL41",
-    "tir_gd": 0.1211,
-    "tir_al": 0.1319,
-    "spread_al_menos_gd_pb": 108,
+    "tir_gd": 0.1294,
+    "tir_al": 0.1438,
+    "spread_al_menos_gd_pb": 144,
     "precio_gd_sobre_al": 0.0685
    },
    "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
@@ -1488,16 +1543,23 @@
   },
   {
    "par": "GD35/AL35",
-   "tir_gd": 0.1189,
-   "tir_al": 0.1369,
-   "spread_al_menos_gd_pb": 180,
+   "tir_gd": 0.131,
+   "tir_al": 0.1434,
+   "spread_al_menos_gd_pb": 124,
    "precio_gd_sobre_al": 0.0572
   },
   {
+   "par": "GD38/AE38",
+   "tir_gd": 0.1303,
+   "tir_al": 0.1553,
+   "spread_al_menos_gd_pb": 250,
+   "precio_gd_sobre_al": 0.0934
+  },
+  {
    "par": "GD41/AL41",
-   "tir_gd": 0.1211,
-   "tir_al": 0.1319,
-   "spread_al_menos_gd_pb": 108,
+   "tir_gd": 0.1294,
+   "tir_al": 0.1438,
+   "spread_al_menos_gd_pb": 144,
    "precio_gd_sobre_al": 0.0685
   }
  ],
