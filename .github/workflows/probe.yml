@@ -1,0 +1,23 @@
+name: probe
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/probe.py, .github/workflows/probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python scripts/probe.py
+      - name: push probe branch
+        run: |
+          git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
+          git checkout -B probe
+          git add -f probe
+          git commit -m "probe $(date -u +%FT%TZ)"
+          git push -f origin probe
