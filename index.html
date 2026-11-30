@@ -6,8 +6,8 @@
 <title>Monitor de Inversiones · Argentina</title>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <style>
-:root{--bg:#f6f7f9;--surface:#ffffff;--text:#191919;--text2:#666666;--line:#e3e5e8;--series:#257de0;--good:#0a7d1c;--bad:#c62f30;--chip:#eef3fb}
-@media (prefers-color-scheme:dark){:root{--bg:#111213;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--line:#2c2e31;--series:#338ced;--good:#3cc456;--bad:#eb6263;--chip:#1d2633}}
+:root{--bg:#f6f7f9;--surface:#ffffff;--text:#191919;--text2:#666666;--line:#e3e5e8;--series:#257de0;--series2:#d9730d;--good:#0a7d1c;--bad:#c62f30;--chip:#eef3fb}
+@media (prefers-color-scheme:dark){:root{--bg:#111213;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--line:#2c2e31;--series:#338ced;--series2:#f0913a;--good:#3cc456;--bad:#eb6263;--chip:#1d2633}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{padding:20px 24px 8px;max-width:1240px;margin:auto}
@@ -48,7 +48,7 @@ footer{color:var(--text2);font-size:12px;max-width:1240px;margin:auto;padding:0 
   <div class="meta" id="meta">Cargando…</div>
   <nav>
     <a href="#analisis">Análisis</a><a href="#dolares">Dólares</a><a href="#disp">Disponible</a>
-    <a href="#d30">30 días</a><a href="#m6">6 meses</a><a href="#equilibrio">Dólar de equilibrio</a>
+    <a href="#d30">30 días</a><a href="#m6">6 meses</a><a href="#equilibrio">Dólar de equilibrio</a><a href="#futuros">Futuros</a>
     <a href="#arb">Arbitrajes</a><a href="#curvas">Curvas</a><a href="#supuestos">Supuestos</a>
   </nav>
 </header>
@@ -59,6 +59,8 @@ footer{color:var(--text2);font-size:12px;max-width:1240px;margin:auto;padding:0 
   <section id="d30"><h2>Tramo 30 días (1/3)</h2><div class="two"><div><h3>Plazo fijo 30 días</h3><div class="wrap" id="pf"></div></div><div><h3>LECAP / BONCAP cortas</h3><div class="wrap" id="l30"></div><h3>Fondos renta fija pesos</h3><div class="wrap" id="rf"></div></div></div></section>
   <section id="m6"><h2>Tramo 6 meses (1/3)</h2><div class="two"><div><h3>Tasa fija</h3><div class="wrap" id="l180"></div><h3>CER</h3><div class="wrap" id="cer6"></div></div><div><h3>Dollar linked</h3><div class="wrap" id="dl6"></div><h3>Dólares cortos (duration ≤ 2,5)</h3><div class="wrap" id="usd6"></div></div></div></section>
   <section id="equilibrio"><h2>Dólar de equilibrio</h2><p class="meta">A qué tipo de cambio, al plazo indicado, da lo mismo haber quedado en pesos a tasa fija (curva LECAP interpolada) o en dólares sin renta.</p><div class="wrap" id="be"></div></section>
+  <section id="futuros"><h2>Futuros de dólar</h2><p class="meta">Precio de ajuste de los futuros DLR de A3 Mercados contra el mayorista. La tasa implícita es la devaluación que paga el futuro, anualizada. El dólar sintético es quedarse en pesos a tasa fija (LECAP al mismo plazo) y comprar el futuro: positivo significa que la tasa en pesos más que compensa la devaluación que cotiza el futuro.</p>
+    <div class="two"><div><h3>TEA implícita en futuros vs tasa fija</h3><div id="ch-fut"></div></div><div><h3>Contratos</h3><div class="wrap" id="fut"></div></div></div></section>
   <section id="arb"><h2>Arbitrajes y relaciones de precio</h2><div class="wrap" id="arbs"></div></section>
   <section id="curvas"><h2>Curvas</h2>
     <div class="two"><div><h3>Tasa fija · TEA vs días</h3><div id="ch-fija"></div></div><div><h3>CER · TIR real vs días</h3><div id="ch-cer"></div></div></div>
@@ -105,6 +107,25 @@ function chart(el,pts,yfmt,ylab){
   });
 }
 
+function chart2(el,series,yfmt,ylab){
+  const all=series.flatMap(s=>s.p).filter(p=>p.y!=null);if(!all.length){$(el).innerHTML='';return}
+  const W=520,H=240,m={l:52,r:14,t:26,b:30};
+  const x1=Math.max(...all.map(p=>p.x))*1.05,ys=all.map(p=>p.y),ymin=Math.min(...ys)*0.9,ymax=Math.max(...ys)*1.05;
+  const X=x=>m.l+x/x1*(W-m.l-m.r),Y=y=>H-m.b-(y-ymin)/(ymax-ymin)*(H-m.t-m.b);
+  let g='';for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${yfmt(v)}</text>`}
+  for(let i=0;i<=4;i++){const v=x1*i/4;g+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle">${Math.round(v)}</text>`}
+  let body='',leg='',lx=m.l;
+  series.forEach(s=>{const q=s.p.filter(p=>p.y!=null).sort((a,b)=>a.x-b.x);if(!q.length)return;
+    body+=`<path d="${q.map((p,i)=>(i?'L':'M')+X(p.x)+','+Y(p.y)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2"/>`;
+    body+=q.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="11" fill="transparent" data-t="${p.t}" data-v="${yfmt(p.y)}" data-d="${p.x}"/>`).join('');
+    leg+=`<rect x="${lx}" y="6" width="10" height="10" rx="2" fill="${s.c}"/><text x="${lx+14}" y="15">${s.n}</text>`;lx+=s.n.length*6+34});
+  $(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${ylab}">${g}${body}${leg}<text x="${W-m.r}" y="${H-1}" text-anchor="end">días al vencimiento</text></svg>`;
+  $(el).querySelectorAll('circle[data-t]').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const t=$('tip');t.style.display='block';t.style.left=e.clientX+12+'px';t.style.top=e.clientY+12+'px';t.innerHTML=`<b>${c.dataset.t}</b><br>${ylab}: ${c.dataset.v}<br>${c.dataset.d} días`});
+    c.addEventListener('mouseleave',()=>$('tip').style.display='none');
+  });
+}
+
 async function cargar(){
   const S=await (await fetch('data/snapshot.json?'+Date.now())).json();
   $('meta').innerHTML=`Datos al <b>${S.fecha}</b> (generado ${S.generado_utc?.replace('T',' ')} UTC) · liquidación ${S.liquidacion}${S.dia_habil?'':' · <b>día no hábil: precios del último cierre</b>'}`;
@@ -123,12 +144,15 @@ async function cargar(){
     kpi('TAMAR / BADLAR',`${num(M.tamar?.valor,1)}% / ${num(M.badlar?.valor,1)}%`,'TNA bancos privados'),
   ].join('');
   tabla('fx',[['Bono',r=>r[0]],['MEP',r=>num(r[1].mep)],['MEP compra',r=>num(r[1].mep_compra)],['MEP venta',r=>num(r[1].mep_venta)],['CCL',r=>num(r[1].ccl)]],Object.entries(D.implicitos_bonos||{}));
-  const T=S.tramos,fciCols=[['Fondo',r=>r.fondo],['TNA 7d',r=>pct(r.tna_7d)],['TEA 7d',r=>pct(r.tea_7d)],['TEA 30d',r=>pct(r.tea_30d)],['Patrimonio',r=>mill(r.patrimonio)]];
+  const T=S.tramos,fciCols=[['Fondo',r=>r.fondo],['TEA último día',r=>pct(r.tea_1d)],['TEA 7d',r=>pct(r.tea_7d)],['TEA 30d',r=>pct(r.tea_30d)],['Patrimonio',r=>mill(r.patrimonio)]];
   tabla('mm',fciCols,T.disponible.fci_mm_pesos);
-  tabla('mmusd',[['Fondo',r=>r.fondo],['TNA 30d',r=>pct(r.tna_30d)],['TNA 7d',r=>pct(r.tna_7d)]],T.disponible.fci_mm_usd);
+  $('mm').insertAdjacentHTML('beforeend','<div class="meta">Último día: variación de cuotaparte entre los dos últimos valores publicados (CAFCI), anualizada. 7 y 30 días: contra la cuotaparte de hace una semana y un mes.</div>');
+  tabla('mmusd',[['Fondo',r=>r.fondo],['TNA último día',r=>pct(r.tna_1d)],['TNA 7d',r=>pct(r.tna_7d)],['TNA 30d',r=>pct(r.tna_30d)]],T.disponible.fci_mm_usd);
   tabla('cuentas',[['Entidad',r=>r.entidad],['TNA',r=>pct(r.tna)],['TEA',r=>pct(r.tea)],['Tope',r=>r.tope?num(r.tope,0):'–'],['Condiciones',r=>r.condiciones,1]],T.disponible.cuentas_remuneradas);
-  tabla('caucion',[['Plazo',r=>r.plazo??r.daysToMaturity],['TNA',r=>pct(r.tna)],['TNA neta',r=>pct(r.tna_neta)],['TEA neta',r=>pct(r.tea_neta)],['Fecha',r=>r.fecha]],T.disponible.caucion.tasas);
-  $('caucion').insertAdjacentHTML('beforeend',`<div class="meta">${T.disponible.caucion.fuente||''}</div>`);
+  const CA=T.disponible.caucion;
+  tabla('caucion',[['Plazo',r=>r.plazo+(r.plazo===1?' día':' días')],['TNA',r=>pct(r.tna)],['TNA neta',r=>pct(r.tna_neta)],['TEA neta',r=>pct(r.tea_neta)],['Volumen',r=>r.volumen?mill(r.volumen*1e3).replace(' mil M',' M'):'–'],['Vence',r=>r.fecha]],(CA.tasas||[]).filter(r=>r.tna!=null));
+  const cu=(CA.usd||[]).map(r=>`${r.moneda==='EXT'?'cable':'dólar MEP'} 1 día ${pct(r.tna)} TNA`).join(' · ');
+  $('caucion').insertAdjacentHTML('beforeend',`<div class="meta">${CA.fuente||''}${CA.plazos_operados?` · ${CA.plazos_operados} plazos operados: se muestran 1 día y los 5 con más volumen`:''}. Neta de la comisión de Balanz (~2,4% anual con IVA).${cu?'<br>Cauciones en dólares: '+cu+' (brutas).':''}</div>`);
   const P=T.dias_30.plazo_fijo;
   tabla('pf',[['Banco',r=>r.banco],['TNA',r=>pct(r.tna_30d)],['TEA',r=>pct(r.tea_30d)]],[P.mejor&&{...P.mejor,banco:'Mejor: '+P.mejor.banco},...P.bancos].filter(Boolean));
   $('pf').insertAdjacentHTML('beforeend',`<div class="meta">Promedio BCRA depósitos 30 días: ${pct(P.promedio_bcra_tna)} TNA</div>`);
@@ -145,6 +169,14 @@ async function cargar(){
   tabla('usd6',uc,T.meses_6.usd_cortos);
   tabla('be',[['Plazo',r=>r.dias+' días'],['Fecha',r=>r.fecha],['TEA fija',r=>pct(r.tea_fija)],['Suba que empata',r=>pct(r.suba_dolar_que_empata)],['MEP equilibrio',r=>num(r.mep_equilibrio)],['A3500 equilibrio',r=>num(r.a3500_equilibrio)],['A3500 según dollar linked',r=>r.a3500_implicito_dl?`${num(r.a3500_implicito_dl.valor)} (${r.a3500_implicito_dl.ticker})`:'–'],['Techo banda',r=>num(r.techo_banda)+(r.techo_proyectado?'*':'')]],S.dolar_equilibrio);
   $('be').insertAdjacentHTML('beforeend','<div class="meta">* techo proyectado con el último IPC (supuesto).</div>');
+  const FU=S.futuros_dolar||{contratos:[]};
+  if(FU.contratos.length){
+    tabla('fut',[['Contrato',r=>r.ticker],['Vence',r=>r.vto],['Días',r=>r.dias],['Precio',r=>num(r.precio)],['Devaluación implícita',r=>pct(r.devaluacion_implicita)],['TEA implícita',r=>pct(r.tea_implicita)],['TEA fija mismo plazo',r=>pct(r.tea_fija_mismo_plazo)],['Dólar sintético (anual)',r=>sg(r.usd_sintetico_anual)],['vs techo banda',r=>pct(r.vs_techo,1)+(r.techo_proyectado?'*':'')],['Vol. / int. abierto',r=>`${r.volumen??'–'} / ${r.interes_abierto??'–'}`]],FU.contratos);
+    $('fut').insertAdjacentHTML('beforeend',`<div class="meta">Spot: ${num(FU.spot?.valor)} (${FU.spot?.fuente||''}). Precios al ${FU.contratos[0].fecha_dato||'–'}. * techo proyectado con el último IPC. Costo estimado del carry (LECAP + futuro): ${pct(FU.costo_carry_estimado,2)}, con comisión de futuros supuesta; además el futuro exige garantías y ajusta diferencias diarias.</div>`);
+    chart2('ch-fut',[{n:'Futuros (TEA implícita)',c:'var(--series2)',p:FU.contratos.map(x=>({x:x.dias,y:x.tea_implicita,t:x.ticker}))},{n:'Tasa fija (LECAP/BONCAP)',c:'var(--series)',p:S.curvas.fija.filter(x=>x.dias<=Math.max(...FU.contratos.map(c=>c.dias))+40).map(x=>({x:x.dias,y:x.tea,t:x.ticker}))}],v=>pct(v,1),'TEA');
+  } else {
+    $('fut').innerHTML=`<span class="vacio">Sin datos de futuros hoy${FU.error?' ('+FU.error+')':''}.</span>`;
+  }
   tabla('arbs',[['Relación',r=>r.nombre],['Valor',r=>sg(r.valor)],['Costo est.',r=>r.costo_estimado!=null?pct(r.costo_estimado):'–'],['Comentario',r=>(r.nota||'')+(r.restriccion?' '+r.restriccion:''),1]],S.arbitrajes);
   const C=S.curvas;
   chart('ch-fija',C.fija.map(x=>({x:x.dias,y:x.tea,t:x.ticker})),v=>pct(v,1),'TEA');

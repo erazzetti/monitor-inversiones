@@ -54,6 +54,27 @@ def byma_cauciones():
     return r.json()
 
 
+def futuros_dlr(hoy):
+    """Precios de ajuste de futuros de dólar (DLR) de A3 Mercados (ex Matba Rofex), últimos 7 días.
+
+    Endpoint público de precios de cierre; si cambia el formato, calc.py guarda una muestra cruda
+    en el snapshot para poder ajustar el parser.
+    """
+    desde = (hoy - dt.timedelta(days=7)).isoformat()
+    base = "https://apicem.matbarofex.com.ar/api/v2/closing-prices"
+    intentos = [
+        {"product": "DLR", "segment": "Monedas", "type": "FUT", "excludeEmptyVol": "false",
+         "from": desde, "to": hoy.isoformat()},
+        {"product": "DLR", "from": desde, "to": hoy.isoformat()},
+    ]
+    res = None
+    for p in intentos:
+        res = safe(get, base, params=p)
+        if res["ok"] and res["data"]:
+            return res | {"params": p}
+    return res
+
+
 def main():
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
     raw = {"fecha": hoy.isoformat(), "hora_utc": dt.datetime.utcnow().isoformat(timespec="seconds")}
@@ -78,6 +99,17 @@ def main():
     for tipo in ["mercadoDinero", "rentaFija"]:
         raw[f"fci_{tipo}_hoy"] = safe(get, f"{AD}/finanzas/fci/{tipo}/ultimo")
         raw[f"fci_{tipo}_prev"] = safe(get, f"{AD}/finanzas/fci/{tipo}/penultimo")
+    # Cuotapartes de hace ~7 y ~30 días (para rendimientos 7d/30d sin esperar a juntar historial propio).
+    # Se prueba la fecha objetivo y hasta 4 días antes (fines de semana/feriados).
+    for tipo in ["mercadoDinero", "rentaFija"]:
+        for n in (7, 30):
+            for k in range(5):
+                f = hoy - dt.timedelta(days=n + k)
+                res = safe(get, f"{AD}/finanzas/fci/{tipo}/{f:%Y/%m/%d}")
+                if res["ok"] and res["data"]:
+                    break
+            raw[f"fci_{tipo}_d{n}"] = res
+    raw["futuros_dlr"] = futuros_dlr(hoy)
     raw["bcra"] = bcra_series(hoy)
 
     out = pathlib.Path("data/raw"); out.mkdir(parents=True, exist_ok=True)

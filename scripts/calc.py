@@ -137,6 +137,87 @@ def banda_en(fecha, ipc_ult):
     return None
 
 
+# ───────────────────────── futuros de dólar ─────────────────────────
+MESES_ES = {m: i + 1 for i, m in enumerate("ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC".split())}
+RE_DLR = re.compile(r"^DLR/([A-Z]{3})(\d{2})$")
+
+
+def _campo(x, *keys):
+    for k in keys:
+        if x.get(k) not in (None, "", 0):
+            return x[k]
+    return None
+
+
+def futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra):
+    """Tasa implícita de cada futuro de dólar contra el mayorista y su relación con la tasa fija en pesos.
+
+    - TNA/TEA implícita: (F / spot) anualizada al vencimiento (último día hábil del mes).
+    - Dólar sintético: comprar LECAP al mismo plazo y comprar el futuro. Rinde en dólares
+      (1 + TEA fija)^(d/365) × spot / F − 1. Positivo = la tasa en pesos más que compensa la devaluación
+      que paga el futuro (carry cubierto).
+    """
+    res = raw.get("futuros_dlr") or {}
+    out = {"fuente": "A3 Mercados (ex Matba Rofex), precio de ajuste", "contratos": []}
+    if not res.get("ok"):
+        out["error"] = (res.get("error") or "sin respuesta")[:160]
+        return out
+    data = res.get("data")
+    recs = data if isinstance(data, list) else (data or {}).get("data") or (data or {}).get("closingPrices") or []
+    ult = {}
+    for x in recs if isinstance(recs, list) else []:
+        sym = str(_campo(x, "symbol", "ticker", "instrument", "contract") or "").upper().strip()
+        m = RE_DLR.match(sym)
+        if not m or m.group(1) not in MESES_ES:
+            continue
+        f = str(_campo(x, "dateTime", "date", "fecha", "tradeDate") or "")[:10]
+        p = _campo(x, "settlement", "settlementPrice", "ajuste", "close", "closingPrice", "price")
+        if not p:
+            continue
+        if sym not in ult or f > ult[sym]["fecha_dato"]:
+            ult[sym] = {"ticker": sym, "fecha_dato": f, "precio": float(p),
+                        "volumen": _campo(x, "volume", "tradeVolume", "volumen"),
+                        "interes_abierto": _campo(x, "openInterest", "oi", "interesAbierto"),
+                        "_mes": (2000 + int(m.group(2)), MESES_ES[m.group(1)])}
+    if not ult:
+        out["error"] = "formato no reconocido"
+        out["_muestra_cruda"] = recs[:2] if isinstance(recs, list) and recs else str(data)[:400]
+        return out
+    may = (dol.get("mayorista") or {}).get("venta")
+    spot = may or A
+    out["spot"] = {"valor": spot, "fuente": "mayorista (dolarapi)" if may else "A3500 (BCRA)"}
+    c_fut = PAR.get("comisiones_balanz", {}).get("futuros", 0.001) * (1 + IVA)
+    out["costo_futuro_supuesto"] = r4(c_fut, 5)
+    for t, x in sorted(ult.items(), key=lambda kv: kv[1]["_mes"]):
+        y, mth = x.pop("_mes")
+        fin = (dt.date(y + (mth == 12), mth % 12 + 1, 1) - dt.timedelta(days=1))
+        while not cal.habil(fin):
+            fin -= dt.timedelta(days=1)
+        dias = (fin - liq).days
+        if dias <= 0 or not spot:
+            continue
+        ratio = x["precio"] / spot
+        tf = fija(dias)
+        sint = (1 + tf) ** (dias / 365) / ratio - 1 if tf is not None else None
+        bnd = banda_en(fin, ipc_ult)
+        dl = min(curva_dl, key=lambda z: abs(d(z["vto"]) - fin).days) if curva_dl else None
+        row = x | {"vto": fin.isoformat(), "dias": dias,
+                   "devaluacion_implicita": r4(ratio - 1),
+                   "tna_implicita": r4((ratio - 1) * 365 / dias),
+                   "tea_implicita": r4(tea_from_ratio(ratio, dias)),
+                   "tea_fija_mismo_plazo": r4(tf),
+                   "usd_sintetico_periodo": r4(sint),
+                   "usd_sintetico_anual": r4(tea_from_ratio(1 + sint, dias)) if sint is not None and sint > -1 else None,
+                   "techo_banda_vto": r4(bnd["techo"], 2), "techo_proyectado": bnd["proyectada"],
+                   "vs_techo": r4(x["precio"] / bnd["techo"] - 1)}
+        if dl and abs((d(dl["vto"]) - fin).days) <= 12 and dl.get("a3500_breakeven_vto"):
+            row["dl_comparable"] = {"ticker": dl["ticker"], "a3500_breakeven": dl["a3500_breakeven_vto"],
+                                    "futuro_vs_dl": r4(x["precio"] / dl["a3500_breakeven_vto"] - 1)}
+        out["contratos"].append(row)
+    out["costo_carry_estimado"] = r4(c_letra + c_fut, 5)
+    return out
+
+
 # ───────────────────────── main ─────────────────────────
 def main(fecha=None):
     files = sorted(glob.glob(str(ROOT / "data/raw/*.json")))
@@ -333,14 +414,24 @@ def main(fecha=None):
     def fci_rend(tipo):
         hoyl = [x for x in (ok(raw, f"fci_{tipo}_hoy") or []) if x.get("vcp") and (hoy - d(x["fecha"])).days <= 7]
         prev = {x["fondo"]: x for x in (ok(raw, f"fci_{tipo}_prev") or []) if x.get("vcp")}
+        # cuotapartes de hace ~7/~30 días bajadas por fecha (fetch.py); complementan el historial propio
+        bajadas = {n: {x["fondo"]: [x.get("fecha"), x["vcp"]] for x in (ok(raw, f"fci_{tipo}_d{n}") or [])
+                       if x.get("vcp") and x.get("fecha")} for n in (7, 30)}
+
+        def ref(fondo, fx, n):
+            h = ref_hist(fondo, fx - dt.timedelta(days=n))
+            b = bajadas[n].get(fondo)
+            if b and d(b[0]) <= fx - dt.timedelta(days=n - 4) and (not h or d(b[0]) > d(h[0])):
+                return b
+            return h
         out = []
         for x in hoyl:
             fx = d(x["fecha"])
             row = {"fondo": x["fondo"], "fecha": x["fecha"], "patrimonio": x.get("patrimonio"),
                    "horizonte": x.get("horizonte")}
             refs = {"1d": (prev[x["fondo"]]["fecha"], prev[x["fondo"]]["vcp"]) if x["fondo"] in prev else None,
-                    "7d": ref_hist(x["fondo"], fx - dt.timedelta(days=7)),
-                    "30d": ref_hist(x["fondo"], fx - dt.timedelta(days=30))}
+                    "7d": ref(x["fondo"], fx, 7),
+                    "30d": ref(x["fondo"], fx, 30)}
             for k, y in refs.items():
                 if not y:
                     continue
@@ -393,13 +484,26 @@ def main(fecha=None):
                        "tna_no_clientes": b.get("tnaNoClientes") or None,
                        "destacado": b["entidad"] in PAR["pf_bancos"]})
     pf.sort(key=lambda x: -x["tna_30d"])
-    caucion = {"fuente": None, "tasas": []}
+    # BYMA devuelve todos los plazos y monedas (pesos, dólar MEP, cable), con la tasa en settlementPrice (TNA en %).
+    # Se muestran solo cauciones en pesos que operaron; las de dólares van aparte.
+    caucion = {"fuente": None, "tasas": [], "usd": []}
     bc = ok(raw, "byma_cauciones")
     if bc:
-        caucion["fuente"] = "BYMA (datos abiertos)"
+        caucion["fuente"] = "BYMA (datos abiertos), cauciones con volumen; TNA = precio de ajuste"
         for x in bc if isinstance(bc, list) else bc.get("data", []):
-            caucion["tasas"].append({k: x.get(k) for k in x if k in (
-                "daysToMaturity", "settlementPrice", "closingPrice", "tradeVolume", "symbol", "maturityDate", "denominationCcy")})
+            tasa = x.get("settlementPrice") or x.get("closingPrice") or 0
+            if not tasa or not x.get("tradeVolume") or not x.get("daysToMaturity"):
+                continue
+            row = {"plazo": int(x["daysToMaturity"]), "tna": r4(tasa / 100), "fecha": x.get("maturityDate"),
+                   "volumen": x.get("tradeVolume"), "moneda": x.get("denominationCcy")}
+            (caucion["tasas"] if x.get("denominationCcy") == "ARS" else caucion["usd"]).append(row)
+        # se muestran: 1 día + los 5 plazos con más volumen (el resto suele ser ruido de pocas operaciones)
+        todas = caucion["tasas"]
+        uno = [r for r in todas if r["plazo"] == min(x["plazo"] for x in todas)][:1] if todas else []
+        resto = sorted([r for r in todas if r not in uno], key=lambda r: -(r["volumen"] or 0))[:5]
+        caucion["tasas"] = sorted(uno + resto, key=lambda r: r["plazo"])
+        caucion["plazos_operados"] = len(todas)
+        caucion["usd"] = sorted([r for r in caucion["usd"] if r["plazo"] == 1], key=lambda r: r["moneda"])
     if not caucion["tasas"]:
         f, v = macro["pase_1d_terceros"]["fecha"], macro["pase_1d_terceros"]["valor"]
         caucion = {"fuente": "BCRA: tasa de pases entre terceros a 1 día (proxy de caución 1 día)",
@@ -460,6 +564,12 @@ def main(fecha=None):
         be.append(row)
     S["dolar_equilibrio"] = be
 
+    # ── futuros de dólar (A3 Mercados, DLR) ──
+    S["futuros_dolar"] = futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra)
+    if not S["futuros_dolar"]["contratos"]:
+        S["alertas"].append("Futuros de dólar: sin datos de A3 Mercados (" +
+                            (S["futuros_dolar"].get("error") or "formato no reconocido") + ").")
+
     # ── arbitrajes / relaciones ──
     c_bono = COM["bonos"] * (1 + IVA) + COM["derechos_mercado"]
     arb = []
@@ -504,6 +614,28 @@ def main(fecha=None):
         arb.append({"id": f"ley_{x['par']}", "nombre": f"Ley NY vs ley Arg {x['par']}",
                     "valor": x["spread_al_menos_gd_pb"] / 1e4, "detalle": x,
                     "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."})
+    FU = S["futuros_dolar"]
+    vistos = set()
+    for obj in (30, 90, 180):
+        cs = [c for c in FU["contratos"] if c.get("usd_sintetico_periodo") is not None]
+        if not cs:
+            break
+        c = min(cs, key=lambda z: abs(z["dias"] - obj))
+        if c["ticker"] in vistos or abs(c["dias"] - obj) > 45:
+            continue
+        vistos.add(c["ticker"])
+        arb.append({"id": f"carry_{c['ticker']}", "nombre": f"Pesos a tasa fija + compra de futuro {c['ticker']} ({c['dias']} días)",
+                    "valor": c["usd_sintetico_periodo"], "costo_estimado": FU.get("costo_carry_estimado"),
+                    "nota": f"Dólar sintético: rinde {c['usd_sintetico_anual']} anual en dólares si se mantiene a vencimiento. "
+                            f"Tasa fija {c['tea_fija_mismo_plazo']} TEA vs devaluación implícita del futuro {c['tea_implicita']} TEA. "
+                            "El futuro exige garantías y ajusta diferencias diarias; si el dólar sube, hay que reponer margen."})
+    for c in FU["contratos"]:
+        if c.get("dl_comparable"):
+            x = c["dl_comparable"]
+            arb.append({"id": f"fut_dl_{c['ticker']}", "nombre": f"Futuro {c['ticker']} vs dollar linked {x['ticker']}",
+                        "valor": x["futuro_vs_dl"],
+                        "nota": f"Futuro {c['precio']} vs A3500 de equilibrio del {x['ticker']} {x['a3500_breakeven']}. "
+                                "Positivo = el futuro paga más dólar que el que descuenta el bono (cubrirse con el DL es más barato)."})
     S["arbitrajes"] = arb
     S["ley_ny_vs_arg"] = ny_arg
 
