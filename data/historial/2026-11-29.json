@@ -1,6 +1,6 @@
 {
  "fecha": "2026-11-29",
- "generado_utc": "2026-11-30T00:58:23",
+ "generado_utc": "2026-11-30T01:00:27",
  "liquidacion": "2026-11-30",
  "dia_habil": false,
  "fuentes": {
@@ -202,7 +202,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1843,
      "tea_1d": 0.2023,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000505
     },
     {
      "fondo": "Fima Premium - Clase B",
@@ -211,7 +212,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1856,
      "tea_1d": 0.2039,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000509
     },
     {
      "fondo": "FBA Money Market Pesos - Clase B",
@@ -220,7 +222,8 @@
      "horizonte": "corto",
      "tna_1d": 0.184,
      "tea_1d": 0.2019,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000504
     },
     {
      "fondo": "Fima Premium - Clase A",
@@ -229,7 +232,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1709,
      "tea_1d": 0.1863,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000468
     },
     {
      "fondo": "Pionero Pesos Plus - Clase B",
@@ -238,7 +242,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1873,
      "tea_1d": 0.206,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000513
     },
     {
      "fondo": "Super Ahorro $ - Clase A",
@@ -247,7 +252,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1722,
      "tea_1d": 0.1878,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000472
     },
     {
      "fondo": "Balanz Capital Money Market - Clase A",
@@ -256,7 +262,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1837,
      "tea_1d": 0.2015,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000503
     },
     {
      "fondo": "Balanz Capital Money Market - Clase D",
@@ -265,7 +272,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1927,
      "tea_1d": 0.2124,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000528
     },
     {
      "fondo": "Balanz Capital Money Market - Clase C",
@@ -274,7 +282,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1917,
      "tea_1d": 0.2112,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000525
     },
     {
      "fondo": "Balanz Capital Money Market - Clase B",
@@ -283,7 +292,8 @@
      "horizonte": "corto",
      "tna_1d": 0.1886,
      "tea_1d": 0.2076,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.000517
     }
    ],
    "cuentas_remuneradas": [
@@ -364,7 +374,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0047,
      "tea_1d": 0.0047,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 1.3e-05
     },
     {
      "fondo": "Superfondo Ahorro en Dólares - Clase A",
@@ -373,7 +384,8 @@
      "horizonte": "corto",
      "tna_1d": 0.005,
      "tea_1d": 0.005,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 1.4e-05
     },
     {
      "fondo": "IAM Retorno Dólares - Clase I",
@@ -382,7 +394,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0172,
      "tea_1d": 0.0173,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 4.7e-05
     },
     {
      "fondo": "Superfondo Ahorro en Dólares - Clase I",
@@ -391,7 +404,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0054,
      "tea_1d": 0.0054,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 1.5e-05
     },
     {
      "fondo": "Pionero Money Market Dólar - Clase B",
@@ -400,7 +414,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0071,
      "tea_1d": 0.0072,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 2e-05
     },
     {
      "fondo": "MEGAQM Liquidez Dólar - Clase B",
@@ -409,7 +424,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0093,
      "tea_1d": 0.0094,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 2.6e-05
     },
     {
      "fondo": "Balanz Money Market USD - Clase A",
@@ -418,7 +434,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0107,
      "tea_1d": 0.0107,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 2.9e-05
     },
     {
      "fondo": "Balanz Money Market USD - Clase C",
@@ -427,7 +444,8 @@
      "horizonte": "corto",
      "tna_1d": 0.011,
      "tea_1d": 0.0111,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 3e-05
     },
     {
      "fondo": "Balanz Money Market USD - Clase B",
@@ -436,7 +454,8 @@
      "horizonte": "corto",
      "tna_1d": 0.011,
      "tea_1d": 0.0111,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 3e-05
     },
     {
      "fondo": "Balanz Money Market USD - Clase E",
@@ -445,7 +464,8 @@
      "horizonte": "corto",
      "tna_1d": 0.0111,
      "tea_1d": 0.0112,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 3e-05
     }
    ]
   },
@@ -542,7 +562,8 @@
      "horizonte": "corto",
      "tna_1d": 0.9035,
      "tea_1d": 1.4654,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.002475
     },
     {
      "fondo": "Schroder Crecimiento Dos - Clase B",
@@ -551,7 +572,8 @@
      "horizonte": "flex",
      "tna_1d": 1.7588,
      "tea_1d": 4.781,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.004819
     },
     {
      "fondo": "Balanz Capital Ahorro - Clase A",
@@ -560,7 +582,8 @@
      "horizonte": "corto",
      "tna_1d": 0.9984,
      "tea_1d": 1.7103,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.002735
     },
     {
      "fondo": "Superfondo Renta Fija - Clase A",
@@ -569,7 +592,8 @@
      "horizonte": "largo",
      "tna_1d": 1.5176,
      "tea_1d": 3.5469,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.004158
     },
     {
      "fondo": "Schroder Renta Plus - Clase B",
@@ -578,7 +602,8 @@
      "horizonte": "corto",
      "tna_1d": 1.1441,
      "tea_1d": 2.134,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.003135
     },
     {
      "fondo": "Pellegrini Crecimiento - Clase B",
@@ -587,7 +612,8 @@
      "horizonte": "medio",
      "tna_1d": 2.3105,
      "tea_1d": 9.0059,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.00633
     },
     {
      "fondo": "Balanz Capital Ahorro - Clase B",
@@ -596,7 +622,8 @@
      "horizonte": "corto",
      "tna_1d": 1.0105,
      "tea_1d": 1.7431,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.002768
     },
     {
      "fondo": "Balanz Institucional - Clase A",
@@ -605,7 +632,8 @@
      "horizonte": "medio",
      "tna_1d": 1.5114,
      "tea_1d": 3.5189,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.004141
     },
     {
      "fondo": "Balanz Performance XI - Clase D",
@@ -614,7 +642,8 @@
      "horizonte": "medio",
      "tna_1d": 2.0774,
      "tea_1d": 6.9366,
-     "dias_1d": 1
+     "dias_1d": 1,
+     "rend_1d": 0.005691
     }
    ]
   },
