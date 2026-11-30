@@ -105,8 +105,8 @@ def main():
         for n in (7, 30):
             for k in range(5):
                 f = hoy - dt.timedelta(days=n + k)
-                res = safe(get, f"{AD}/finanzas/fci/{tipo}/{f:%Y/%m/%d}")
-                if res["ok"] and res["data"]:
+                res = safe(get, f"{AD}/finanzas/fci/{tipo}/{f:%Y/%m/%d}") | {"fecha_pedida": f.isoformat()}
+                if res["ok"] and any(isinstance(x, dict) and x.get("vcp") for x in (res["data"] or [])):
                     break
             raw[f"fci_{tipo}_d{n}"] = res
     raw["futuros_dlr"] = futuros_dlr(hoy)

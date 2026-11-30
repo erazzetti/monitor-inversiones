@@ -140,6 +140,7 @@ def banda_en(fecha, ipc_ult):
 # ───────────────────────── futuros de dólar ─────────────────────────
 MESES_ES = {m: i + 1 for i, m in enumerate("ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC".split())}
 RE_DLR = re.compile(r"^DLR/([A-Z]{3})(\d{2})$")
+RE_DLR_NUM = re.compile(r"^DLR(\d{2})(\d{4})$")  # formato A3: DLR122026
 
 
 def _campo(x, *keys):
@@ -149,7 +150,7 @@ def _campo(x, *keys):
     return None
 
 
-def futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra):
+def futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra, a3500_serie=()):
     """Tasa implícita de cada futuro de dólar contra el mayorista y su relación con la tasa fija en pesos.
 
     - TNA/TEA implícita: (F / spot) anualizada al vencimiento (último día hábil del mes).
@@ -167,9 +168,14 @@ def futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra):
     ult = {}
     for x in recs if isinstance(recs, list) else []:
         sym = str(_campo(x, "symbol", "ticker", "instrument", "contract") or "").upper().strip()
-        m = RE_DLR.match(sym)
-        if not m or m.group(1) not in MESES_ES:
+        m, mn = RE_DLR.match(sym), RE_DLR_NUM.match(sym)
+        if m and m.group(1) in MESES_ES:
+            anio, mes = 2000 + int(m.group(2)), MESES_ES[m.group(1)]
+        elif mn and 1 <= int(mn.group(1)) <= 12:
+            anio, mes = int(mn.group(2)), int(mn.group(1))
+        else:
             continue
+        sym = f"DLR/{list(MESES_ES)[mes - 1]}{anio % 100:02d}"
         f = str(_campo(x, "dateTime", "date", "fecha", "tradeDate") or "")[:10]
         p = _campo(x, "settlement", "settlementPrice", "ajuste", "close", "closingPrice", "price")
         if not p:
@@ -178,14 +184,24 @@ def futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra):
             ult[sym] = {"ticker": sym, "fecha_dato": f, "precio": float(p),
                         "volumen": _campo(x, "volume", "tradeVolume", "volumen"),
                         "interes_abierto": _campo(x, "openInterest", "oi", "interesAbierto"),
-                        "_mes": (2000 + int(m.group(2)), MESES_ES[m.group(1)])}
+                        "tasa_implicita_a3": _campo(x, "impliedRate"),
+                        "_mes": (anio, mes)}
     if not ult:
         out["error"] = "formato no reconocido"
         out["_muestra_cruda"] = recs[:2] if isinstance(recs, list) and recs else str(data)[:400]
         return out
+    # spot del mismo día que el precio del futuro: A3500 de esa fecha; si el futuro es de hoy, mayorista en vivo
+    f_fut = max(x["fecha_dato"] for x in ult.values())
     may = (dol.get("mayorista") or {}).get("venta")
-    spot = may or A
-    out["spot"] = {"valor": spot, "fuente": "mayorista (dolarapi)" if may else "A3500 (BCRA)"}
+    fa, va = valor_en(list(a3500_serie), d(f_fut)) if a3500_serie and f_fut else (None, None)
+    if fa and fa.isoformat() == f_fut:
+        spot, fuente = va, f"A3500 del {f_fut} (BCRA)"
+    elif may and f_fut == hoy.isoformat():
+        spot, fuente = may, "mayorista de hoy (dolarapi)"
+    else:
+        spot, fuente = (va or A or may), f"A3500 del {fa or '–'} (el más cercano a la fecha del futuro)"
+    out["spot"] = {"valor": spot, "fuente": fuente}
+    liq = d(f_fut) if f_fut else liq  # días desde la fecha del precio
     c_fut = PAR.get("comisiones_balanz", {}).get("futuros", 0.001) * (1 + IVA)
     out["costo_futuro_supuesto"] = r4(c_fut, 5)
     for t, x in sorted(ult.items(), key=lambda kv: kv[1]["_mes"]):
@@ -193,6 +209,8 @@ def futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra):
         fin = (dt.date(y + (mth == 12), mth % 12 + 1, 1) - dt.timedelta(days=1))
         while not cal.habil(fin):
             fin -= dt.timedelta(days=1)
+        if fin <= hoy or x["fecha_dato"] != f_fut:  # vencido / vence hoy, o sin precio de la última rueda
+            continue
         dias = (fin - liq).days
         if dias <= 0 or not spot:
             continue
@@ -415,8 +433,11 @@ def main(fecha=None):
         hoyl = [x for x in (ok(raw, f"fci_{tipo}_hoy") or []) if x.get("vcp") and (hoy - d(x["fecha"])).days <= 7]
         prev = {x["fondo"]: x for x in (ok(raw, f"fci_{tipo}_prev") or []) if x.get("vcp")}
         # cuotapartes de hace ~7/~30 días bajadas por fecha (fetch.py); complementan el historial propio
-        bajadas = {n: {x["fondo"]: [x.get("fecha"), x["vcp"]] for x in (ok(raw, f"fci_{tipo}_d{n}") or [])
-                       if x.get("vcp") and x.get("fecha")} for n in (7, 30)}
+        bajadas = {}
+        for n in (7, 30):
+            fp = (raw.get(f"fci_{tipo}_d{n}") or {}).get("fecha_pedida")
+            bajadas[n] = {x["fondo"]: [x.get("fecha") or fp, x["vcp"]] for x in (ok(raw, f"fci_{tipo}_d{n}") or [])
+                          if isinstance(x, dict) and x.get("vcp") and x.get("fondo") and (x.get("fecha") or fp)}
 
         def ref(fondo, fx, n):
             h = ref_hist(fondo, fx - dt.timedelta(days=n))
@@ -565,7 +586,7 @@ def main(fecha=None):
     S["dolar_equilibrio"] = be
 
     # ── futuros de dólar (A3 Mercados, DLR) ──
-    S["futuros_dolar"] = futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra)
+    S["futuros_dolar"] = futuros(raw, hoy, liq, cal, dol, A, fija, curva_dl, ipc_ult, c_letra, a3500)
     if not S["futuros_dolar"]["contratos"]:
         S["alertas"].append("Futuros de dólar: sin datos de A3 Mercados (" +
                             (S["futuros_dolar"].get("error") or "formato no reconocido") + ").")
