@@ -2,10 +2,6 @@
   "_nota": "Datos de emisión que no vienen en las APIs de precios. Al aparecer una especie nueva en el mercado, el proceso la lista en 'sin_config' del snapshot para agregarla acá.",
   "lecap_boncap": {
     "_unidad": "pago final cada 100 VN (capital capitalizado al vencimiento)",
-    "S30N6": {
-      "vto": "2026-11-30",
-      "pago": 129.888
-    },
     "T15E7": {
       "vto": "2027-01-15",
       "pago": 161.104
@@ -106,6 +102,10 @@
     },
     "TZV28": {
       "vto": "2028-06-30"
+    },
+    "D12M7": {
+      "vto": "2027-03-12",
+      "_fuente": "Secretaría de Finanzas, resultado licitación 26/11/2026 (argentina.gob.ar)"
     }
   },
   "usd_hard": {
