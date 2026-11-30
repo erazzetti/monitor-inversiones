@@ -134,7 +134,8 @@ async function cargar(){
   $('pf').insertAdjacentHTML('beforeend',`<div class="meta">Promedio BCRA depósitos 30 días: ${pct(P.promedio_bcra_tna)} TNA</div>`);
   const lc=[['Ticker',r=>r.ticker],['Vto',r=>r.vto],['Días',r=>r.dias],['Precio',r=>num(r.precio,3)],['TNA',r=>pct(r.tna)],['TEM',r=>pct(r.tem)],['TEA',r=>pct(r.tea)],['TEA neta',r=>pct(r.tea_neta)]];
   tabla('l30',lc,T.dias_30.lecap);
-  tabla('rf',fciCols,T.dias_30.fci_renta_fija);
+  tabla('rf',[['Fondo',r=>r.fondo],['Rend. último día',r=>pct(r.rend_1d,3)],['TEA 7d',r=>pct(r.tea_7d)],['TEA 30d',r=>pct(r.tea_30d)],['Patrimonio',r=>mill(r.patrimonio)]],T.dias_30.fci_renta_fija);
+  $('rf').insertAdjacentHTML('beforeend','<div class="meta">Renta fija oscila día a día; las tasas a 7 y 30 días se completan a medida que se acumula historial propio.</div>');
   tabla('l180',lc,T.meses_6.lecap_boncap);
   const cc=[['Ticker',r=>r.ticker],['Vto',r=>r.vto],['Días',r=>r.dias],['Precio',r=>num(r.precio)],['TIR real',r=>pct(r.tir_real)],['TEA fija mismo plazo',r=>pct(r.tea_fija_mismo_plazo)],['Inflación equilibrio mensual',r=>pct(r.inflacion_breakeven_mensual)]];
   tabla('cer6',cc,T.meses_6.cer);

@@ -349,6 +349,7 @@ def main(fecha=None):
                     row[f"tna_{k}"] = r4(r * 365 / dias)
                     row[f"tea_{k}"] = r4(tea_from_ratio(1 + r, dias))
                     row[f"dias_{k}"] = dias
+                    row[f"rend_{k}"] = r4(r, 6)
             out.append(row)
         return out
 

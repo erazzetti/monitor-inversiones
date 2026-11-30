@@ -1,0 +1,28 @@
+name: datos-diarios
+# 11:33 hora Argentina (UTC-3), días hábiles. La tarea programada de Claude también lo dispara a las 11:30.
+on:
+  schedule:
+    - cron: "33 14 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: datos-diarios
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python scripts/fetch.py
+      - run: python scripts/calc.py
+      - name: commit
+        run: |
+          git config user.name "monitor-bot"; git config user.email "monitor-bot@users.noreply.github.com"
+          git add data/snapshot.json data/historial data/fci_vcp
+          git diff --cached --quiet && exit 0
+          git commit -m "datos $(TZ=America/Argentina/Buenos_Aires date +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
