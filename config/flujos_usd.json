@@ -15,7 +15,8 @@
 10.15,
 10.1,
 10.05
-]
+],
+"_fuente": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
 },
 "GD29": {
 "fechas": [
@@ -33,51 +34,54 @@
 10.15,
 10.1,
 10.05
-]
+],
+"_fuente": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
 },
 "AL30": {
 "fechas": [
-"2027-01-09",
-"2027-07-09",
-"2028-01-09",
-"2028-07-09",
+"2027-01-11",
+"2027-07-12",
+"2028-01-10",
+"2028-07-10",
 "2029-01-09",
-"2029-07-09",
+"2029-07-10",
 "2030-01-09",
-"2030-07-09"
+"2030-07-10"
 ],
 "flujos": [
-7.357143,
-7.330357,
-7.303571,
-7.276786,
-7.25,
-7.223214,
-7.196428,
-7.169687
-]
+8.24,
+8.21,
+8.42,
+8.35,
+8.28,
+8.21,
+8.14,
+8.07
+],
+"_fuente": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
 },
 "GD30": {
 "fechas": [
-"2027-01-09",
-"2027-07-09",
-"2028-01-09",
-"2028-07-09",
+"2027-01-11",
+"2027-07-12",
+"2028-01-10",
+"2028-07-10",
 "2029-01-09",
-"2029-07-09",
+"2029-07-10",
 "2030-01-09",
-"2030-07-09"
+"2030-07-10"
 ],
 "flujos": [
-7.357143,
-7.330357,
-7.303571,
-7.276786,
-7.25,
-7.223214,
-7.196428,
-7.169687
-]
+8.24,
+8.21,
+8.42,
+8.35,
+8.28,
+8.21,
+8.14,
+8.07
+],
+"_fuente": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
 },
 "AL35": {
 "fechas": [
@@ -119,7 +123,8 @@
 5.309375,
 5.20625,
 5.103125
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "GD35": {
 "fechas": [
@@ -161,7 +166,8 @@
 5.309375,
 5.20625,
 5.103125
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "AL38": {
 "fechas": [
@@ -213,7 +219,8 @@
 4.886364,
 4.772727,
 4.659081
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "GD38": {
 "fechas": [
@@ -265,7 +272,8 @@
 4.886364,
 4.772727,
 4.659081
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "AL41": {
 "fechas": [
@@ -331,7 +339,8 @@
 5.43125,
 5.2875,
 5.14375
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "GD41": {
 "fechas": [
@@ -397,7 +406,8 @@
 5.43125,
 5.2875,
 5.14375
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "AL46": {
 "fechas": [
@@ -483,7 +493,8 @@
 5.6,
 5.4,
 5.2
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "GD46": {
 "fechas": [
@@ -569,7 +580,8 @@
 5.6,
 5.4,
 5.2
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "BPJ27": {
 "fechas": [
@@ -581,7 +593,8 @@
 1.5,
 51.5,
 50.75
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "BPO28": {
 "fechas": [
@@ -597,7 +610,8 @@
 1.5,
 1.5,
 101.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "BPOA7": {
 "fechas": [
@@ -609,7 +623,8 @@
 2.5,
 2.5,
 102.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "BPOB7": {
 "fechas": [
@@ -621,7 +636,8 @@
 2.5,
 2.5,
 102.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "BPOC7": {
 "fechas": [
@@ -633,7 +649,8 @@
 2.5,
 2.5,
 102.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "BPOD7": {
 "fechas": [
@@ -645,7 +662,8 @@
 2.5,
 2.5,
 102.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "AN29": {
 "fechas": [
@@ -733,7 +751,8 @@
 0.541667,
 0.541667,
 100.541667
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "AO27": {
 "fechas": [
@@ -769,7 +788,8 @@
 0.5,
 0.5,
 100.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 },
 "AO28": {
 "fechas": [
@@ -831,6 +851,7 @@
 0.5,
 0.5,
 100.5
-]
+],
+"_fuente": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
 }
 }

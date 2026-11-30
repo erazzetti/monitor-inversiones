@@ -37,19 +37,6 @@ def safe(fn, *a, **kw):
         return {"ok": False, "error": repr(e)[:300]}
 
 
-def fci_hist(tipo, hoy, dias):
-    """Valor cuotaparte de hace ~`dias` días (prueba hacia atrás hasta encontrar un día hábil)."""
-    for k in range(0, 8):
-        f = hoy - dt.timedelta(days=dias + k)
-        try:
-            d = get(f"{AD}/finanzas/fci/{tipo}/{f:%Y/%m/%d}")
-            if d:
-                return d
-        except Exception:  # noqa: BLE001
-            continue
-    raise RuntimeError(f"sin datos {tipo} {dias}d")
-
-
 def bcra_series(hoy):
     out = {}
     desde = (hoy - dt.timedelta(days=75)).isoformat()
@@ -90,8 +77,7 @@ def main():
     raw["ad_feriados"] = safe(get, f"{AD}/feriados/{hoy.year}")
     for tipo in ["mercadoDinero", "rentaFija"]:
         raw[f"fci_{tipo}_hoy"] = safe(get, f"{AD}/finanzas/fci/{tipo}/ultimo")
-        raw[f"fci_{tipo}_7d"] = safe(fci_hist, tipo, hoy, 7)
-        raw[f"fci_{tipo}_30d"] = safe(fci_hist, tipo, hoy, 30)
+        raw[f"fci_{tipo}_prev"] = safe(get, f"{AD}/finanzas/fci/{tipo}/penultimo")
     raw["bcra"] = bcra_series(hoy)
 
     out = pathlib.Path("data/raw"); out.mkdir(parents=True, exist_ok=True)
