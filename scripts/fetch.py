@@ -103,12 +103,23 @@ def main():
     # Se prueba la fecha objetivo y hasta 4 días antes (fines de semana/feriados).
     for tipo in ["mercadoDinero", "rentaFija"]:
         for n in (7, 30):
-            for k in range(5):
+            # el endpoint por fecha trae solo los fondos que publicaron ese día: se juntan 7 días hacia atrás
+            # y se queda el valor más reciente de cada fondo
+            mejor, err = {}, None
+            for k in range(7):
                 f = hoy - dt.timedelta(days=n + k)
-                res = safe(get, f"{AD}/finanzas/fci/{tipo}/{f:%Y/%m/%d}") | {"fecha_pedida": f.isoformat()}
-                if res["ok"] and any(isinstance(x, dict) and x.get("vcp") for x in (res["data"] or [])):
-                    break
-            raw[f"fci_{tipo}_d{n}"] = res
+                res = safe(get, f"{AD}/finanzas/fci/{tipo}/{f:%Y/%m/%d}")
+                if not res["ok"]:
+                    err = res
+                    continue
+                for x in res["data"] or []:
+                    if isinstance(x, dict) and x.get("vcp") and x.get("fondo"):
+                        x.setdefault("fecha", f.isoformat())
+                        if x["fondo"] not in mejor or x["fecha"] > mejor[x["fondo"]]["fecha"]:
+                            mejor[x["fondo"]] = x
+            raw[f"fci_{tipo}_d{n}"] = ({"ok": True, "data": list(mejor.values()),
+                                        "fecha_pedida": (hoy - dt.timedelta(days=n)).isoformat()}
+                                       if mejor else (err or {"ok": False, "error": "sin datos"}))
     raw["futuros_dlr"] = futuros_dlr(hoy)
     raw["bcra"] = bcra_series(hoy)
 

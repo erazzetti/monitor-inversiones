@@ -489,8 +489,7 @@ def main(fecha=None):
             dd = ok(raw, f"fci_{t}_d{n}") or []
             S["diagnostico_fci"][f"{t}_d{n}"] = {
                 "fecha_pedida": rr.get("fecha_pedida"), "registros": len(dd) if isinstance(dd, list) else str(type(dd)),
-                "fechas": sorted({str(x.get("fecha")) for x in dd if isinstance(x, dict)})[:5] if isinstance(dd, list) else None,
-                "muestra": dd[:1] if isinstance(dd, list) else str(dd)[:200]}
+                "fechas": sorted({str(x.get("fecha")) for x in dd if isinstance(x, dict)}) if isinstance(dd, list) else None}
     mm = fci_rend("mercadoDinero")
     rf = fci_rend("rentaFija")
     fci = {"mm_pesos": seleccionar(mm, False), "mm_usd": seleccionar(mm, True),
