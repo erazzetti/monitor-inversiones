@@ -37,5 +37,5 @@ La caución neta rinde ~1,4 pp menos que el mejor money market. Con la comisión
 
 ### Datos con salvedades
 - La caución usa la tasa de pases del BCRA porque BYMA no devolvió datos (domingo). En días hábiles se va a tomar de BYMA.
-- Los flujos de AL35/GD35, AL38/GD38, AL41/GD41, AL46/GD46, AN29, AO27 y AO28 están pendientes de verificar contra prospecto. Sus TIR son orientativas.
+- Flujos de bonos en dólares: AL29/GD29, AL30/GD30 y AE38/GD38 verificados. En GD35/AL35, GD41/AL41 y GD46 están verificados el cupón vigente y la amortización, no el step-up futuro. AN29, AO27 y AO28 siguen sin verificar.
 - Las comisiones son las máximas publicadas por Balanz. Con tu tarifa real, los rendimientos netos mejoran.

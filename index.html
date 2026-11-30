@@ -151,7 +151,7 @@ async function cargar(){
   chart('ch-cer',C.cer.map(x=>({x:x.dias,y:x.tir_real,t:x.ticker})),v=>pct(v,1),'TIR real');
   tabla('cfija',[...lc,['Desvío TEM vs curva',r=>r.desvio_tem_vs_vecinos==null?'–':sg(r.desvio_tem_vs_vecinos)]],C.fija);
   tabla('ccer',cc,C.cer);tabla('cdl',dc,C.dollar_linked);tabla('cusd',uc,C.usd);
-  $('cusd').insertAdjacentHTML('beforeend','<div class="meta">† flujos pendientes de verificar contra prospecto.</div>');
+  $('cusd').insertAdjacentHTML('beforeend','<div class="meta">† flujos con alguna parte sin verificar contra prospecto (AN29, AO27, AO28: tomados del monitor de bonos; GD35/AL35, GD41/AL41, GD46: step-up futuro según condiciones de emisión).</div>');
   tabla('nyarg',[['Par',r=>r.par],['TIR GD',r=>pct(r.tir_gd)],['TIR AL',r=>pct(r.tir_al)],['Spread (pb)',r=>r.spread_al_menos_gd_pb],['Precio GD vs AL',r=>pct(r.precio_gd_sobre_al,1)]],S.ley_ny_vs_arg);
   $('alertas').innerHTML=(S.alertas||[]).map(a=>`<div class="alerta">⚠ ${a}</div>`).join('');
   $('sup').innerHTML=(S.supuestos||[]).map(s=>`<li>${s}</li>`).join('');

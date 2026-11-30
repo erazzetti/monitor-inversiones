@@ -302,14 +302,15 @@ def main(fecha=None):
         curva_usd.append({"ticker": t, "ley": ley, "precio_usd": p, "tir": r4(res[0]) if res else None,
                           "dur_mod": r4(res[1], 2) if res else None, "vto": fl["fechas"][-1],
                           "volumen_ars": (px.get(t) or {}).get("v"),
-                          "flujos_verificados": "PENDIENTE" not in fl.get("_fuente", "")})
+                          "flujos_verificados": not any(k in fl.get("_fuente", "") for k in ("PENDIENTE", "sin confirmar")),
+                          "fuente_flujos": fl.get("_fuente")})
     curva_usd.sort(key=lambda x: (x["ley"], x["dur_mod"] or 99))
     ny_arg = []
-    for n in ["29", "30", "35", "38", "41", "46"]:
+    for n in ["29", "30", "35", "38", "41"]:
         g = next((x for x in curva_usd if x["ticker"] == "GD" + n), None)
-        a = next((x for x in curva_usd if x["ticker"] == "AL" + n), None)
+        a = next((x for x in curva_usd if x["ticker"] == ("AE" if n == "38" else "AL") + n), None)
         if g and a and g["tir"] is not None and a["tir"] is not None:
-            ny_arg.append({"par": f"GD{n}/AL{n}", "tir_gd": g["tir"], "tir_al": a["tir"],
+            ny_arg.append({"par": f"GD{n}/{a['ticker']}", "tir_gd": g["tir"], "tir_al": a["tir"],
                            "spread_al_menos_gd_pb": round((a["tir"] - g["tir"]) * 1e4),
                            "precio_gd_sobre_al": r4(g["precio_usd"] / a["precio_usd"] - 1)})
 

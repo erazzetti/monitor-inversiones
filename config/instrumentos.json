@@ -2,48 +2,135 @@
   "_nota": "Datos de emisión que no vienen en las APIs de precios. Al aparecer una especie nueva en el mercado, el proceso la lista en 'sin_config' del snapshot para agregarla acá.",
   "lecap_boncap": {
     "_unidad": "pago final cada 100 VN (capital capitalizado al vencimiento)",
-    "S30N6": {"vto": "2026-11-30", "pago": 129.888},
-    "T15E7": {"vto": "2027-01-15", "pago": 161.104},
-    "S29E7": {"vto": "2027-01-29", "pago": 111.685},
-    "S26F7": {"vto": "2027-02-26", "pago": 108.368},
-    "T30A7": {"vto": "2027-04-30", "pago": 157.341},
-    "T31Y7": {"vto": "2027-05-31", "pago": 151.563},
-    "T30J7": {"vto": "2027-06-30", "pago": 156.037}
+    "S30N6": {
+      "vto": "2026-11-30",
+      "pago": 129.888
+    },
+    "T15E7": {
+      "vto": "2027-01-15",
+      "pago": 161.104
+    },
+    "S29E7": {
+      "vto": "2027-01-29",
+      "pago": 111.685
+    },
+    "S26F7": {
+      "vto": "2027-02-26",
+      "pago": 108.368
+    },
+    "T30A7": {
+      "vto": "2027-04-30",
+      "pago": 157.341
+    },
+    "T31Y7": {
+      "vto": "2027-05-31",
+      "pago": 151.563
+    },
+    "T30J7": {
+      "vto": "2027-06-30",
+      "pago": 156.037
+    }
   },
   "cer": {
     "_unidad": "cero cupón, amortiza 100 VN ajustado por CER (rezago 10 días hábiles) / CER base",
-    "TZXD6": {"vto": "2026-12-15", "cer_base": 271.0476},
-    "X29E7": {"vto": "2027-01-29", "cer_base": 815.4345},
-    "TZXM7": {"vto": "2027-03-31", "cer_base": 361.3176},
-    "TZXA7": {"vto": "2027-04-30", "cer_base": 651.8981},
-    "TZXY7": {"vto": "2027-05-31", "cer_base": 659.6789},
-    "TZX27": {"vto": "2027-06-30", "cer_base": 200.388},
-    "TZXS7": {"vto": "2027-09-30", "cer_base": 723.06},
-    "TZXO7": {"vto": "2027-10-29", "cer_base": 788.9793},
-    "TZXD7": {"vto": "2027-12-15", "cer_base": 271.0476},
-    "TZXM8": {"vto": "2028-03-31", "cer_base": 723.06},
-    "TZX28": {"vto": "2028-06-30", "cer_base": 200.388},
-    "TZXS8": {"vto": "2028-09-29", "cer_base": 723.06},
-    "TZXD8": {"vto": "2028-12-15", "cer_base": 791.4897},
-    "TZXM9": {"vto": "2029-03-28", "cer_base": 723.06}
+    "TZXD6": {
+      "vto": "2026-12-15",
+      "cer_base": 271.0476
+    },
+    "X29E7": {
+      "vto": "2027-01-29",
+      "cer_base": 815.4345
+    },
+    "TZXM7": {
+      "vto": "2027-03-31",
+      "cer_base": 361.3176
+    },
+    "TZXA7": {
+      "vto": "2027-04-30",
+      "cer_base": 651.8981
+    },
+    "TZXY7": {
+      "vto": "2027-05-31",
+      "cer_base": 659.6789
+    },
+    "TZX27": {
+      "vto": "2027-06-30",
+      "cer_base": 200.388
+    },
+    "TZXS7": {
+      "vto": "2027-09-30",
+      "cer_base": 723.06
+    },
+    "TZXO7": {
+      "vto": "2027-10-29",
+      "cer_base": 788.9793
+    },
+    "TZXD7": {
+      "vto": "2027-12-15",
+      "cer_base": 271.0476
+    },
+    "TZXM8": {
+      "vto": "2028-03-31",
+      "cer_base": 723.06
+    },
+    "TZX28": {
+      "vto": "2028-06-30",
+      "cer_base": 200.388
+    },
+    "TZXS8": {
+      "vto": "2028-09-29",
+      "cer_base": 723.06
+    },
+    "TZXD8": {
+      "vto": "2028-12-15",
+      "cer_base": 791.4897
+    },
+    "TZXM9": {
+      "vto": "2029-03-28",
+      "cer_base": 723.06
+    }
   },
   "dollar_linked": {
     "_unidad": "VN en USD; paga 100 VN x tipo de cambio A3500 (Com. A3500) cerca del vencimiento, en pesos",
-    "D15E7": {"vto": "2027-01-15"},
-    "D31M7": {"vto": "2027-03-31"},
-    "D10Y7": {"vto": "2027-05-10"},
-    "TZV27": {"vto": "2027-06-30"},
-    "TZV28": {"vto": "2028-06-30"}
+    "D15E7": {
+      "vto": "2027-01-15"
+    },
+    "D31M7": {
+      "vto": "2027-03-31"
+    },
+    "D10Y7": {
+      "vto": "2027-05-10"
+    },
+    "TZV27": {
+      "vto": "2027-06-30"
+    },
+    "TZV28": {
+      "vto": "2028-06-30"
+    }
   },
   "usd_hard": {
     "_nota": "Flujos en config/flujos_usd.json (tomados del monitor de bonos). Ley: NY = GD, Arg = AL/AN/AO, BCRA = BOPREAL",
-    "ley": {"AL": "Arg", "GD": "NY", "AN": "Arg", "AO": "Arg", "BP": "BOPREAL"}
+    "ley": {
+      "AL": "Arg",
+      "GD": "NY",
+      "AN": "Arg",
+      "AO": "Arg",
+      "BP": "BOPREAL",
+      "AE": "Arg"
+    }
   },
   "banda": {
     "_fuente": "BCRA. Desde ene-2026 piso y techo se mueven cada mes por el último IPC (T-2). Valores de fin de mes; los días intermedios se interpolan.",
     "fin_de_mes": {
-      "2026-11-30": {"piso": 698.44, "techo": 1989.12},
-      "2026-12-31": {"piso": 683.41, "techo": 2032.88, "_nota": "techo publicado por BCRA; piso estimado (698,44 / 1,022)"}
+      "2026-11-30": {
+        "piso": 698.44,
+        "techo": 1989.12
+      },
+      "2026-12-31": {
+        "piso": 683.41,
+        "techo": 2032.88,
+        "_nota": "techo publicado por BCRA; piso estimado (698,44 / 1,022)"
+      }
     },
     "_proyeccion": "Más allá del último mes publicado se proyecta con el último IPC mensual (supuesto)."
   }
