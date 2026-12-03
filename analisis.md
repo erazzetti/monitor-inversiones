@@ -1,91 +1,92 @@
-**Informe del miércoles 02/12/2026, con precios de la primera hora de rueda (snapshot de las 11:44 hs; último operado en BYMA vía data912, liquidación 03/12).** El A3500 y los futuros de dólar son del cierre del martes 01/12 (precio de ajuste de A3). No es recomendación: describe qué paga cada alternativa y qué hay que creer para elegirla.
+**Informe del jueves 03/12/2026, con precios de la primera hora de rueda (snapshot de las 11:44 hs; último operado en BYMA vía data912, liquidación 04/12).** El A3500 y los futuros de dólar son del cierre del miércoles 02/12 (precio de ajuste de A3). No es recomendación: describe qué paga cada alternativa y qué hay que creer para elegirla.
 
 ### Lo principal
-- **La curva de tasa fija subió en todos los plazos.** LECAP/BONCAP: 26,6% TEA a 43 días (T15E7, +1,4 pp), 28,1% a 85 días (S26F7) y 31,7% a 179 días (T31Y7, +0,6 pp); la T30J7 (209 días) llegó a 33,1%. TEM de 1,96% a 2,37%.
-- **El A3500 subió 0,7% (a $1.619,25) mientras el MEP bajó 0,1% (a $1.652,98).** La brecha MEP vs A3500 se achicó de 2,9% a 2,1% y MEP vs oficial minorista quedó en 0,5%. El techo de la banda de hoy ($1.991,91) está 23,0% arriba del A3500.
-- **Con la suba del A3500 y la tasa fija más alta, el dólar sintético (LECAP + futuro) pasó a positivo en toda la curva hasta octubre.** Diciembre rinde 6,5% anual en dólares (0,52% en el período), febrero 2,8% y mayo 5,1% (2,49% en el período); los tres superan su costo estimado (0,25%). Ayer diciembre daba −2,5%.
-- **La caución a 1 día abrió en 24,2% TNA (21,8% neta, 24,3% TEA neta)**, 3,7 pp arriba del mejor money market a 7 días (Pionero Pesos Plus B, 20,6% TEA). Ayer abrió en 22,8%.
-- **Para empatar con la tasa fija, el A3500 tendría que superar $1.650,98 a 30 días (+2,0%), $1.722,07 a 90 días (+6,4%) y $1.854,80 a 180 días (+14,6%).** Los tres valores quedan 18%–19% debajo del techo de la banda en cada fecha.
+- **La tasa fija corta volvió a subir fuerte.** La T15E7 (42 días) pasó de 26,5% a 28,2% TEA (26,7% neta), la S29E7 de 27,8% a 29,0% y la S26F7 de 28,2% a 30,1%. En 6 meses el movimiento fue menor: T31Y7 32,3% (desde 31,8%) y T30J7 33,1%. La curva va de una TEM de 2,06% a 2,38%.
+- **Con la tasa más alta, el dólar de equilibrio subió:** el A3500 tendría que superar $1.650,90 a 30 días (+2,1%), $1.726,38 a 90 días (+6,7%) y $1.857,04 a 180 días (+14,8%) para empatarle a la tasa fija. Los tres valores quedan ~18%–19% debajo del techo de la banda en cada fecha.
+- **El A3500 bajó 0,1% (a $1.617,59) y el MEP subió 0,4% (a $1.656,90).** La brecha MEP vs A3500 se amplió de 1,9% a 2,4%; MEP vs oficial minorista ($1.640) quedó en 1,0%. El techo de la banda de hoy ($1.993,31) está 23,2% arriba del A3500.
+- **El dólar sintético (LECAP + futuro) sigue positivo en toda la curva hasta octubre:** diciembre rinde 7,8% anual en dólares (0,60% en el período), febrero 3,6% y mayo 4,5% (2,20% en el período); los tres superan su costo estimado (0,25%).
+- **La LECAP T15E7 neta (26,7%) quedó prácticamente empatada con el mejor plazo fijo (BICA, 26,8% TEA)** y entre 3,6 y 8,3 pp arriba de los bancos grandes. La caución a 1 día abrió en 23,8% TNA (23,8% TEA neta), 3,2 pp arriba del mejor money market a 7 días.
 
 ### Tramo disponible
 | Alternativa | Rinde (TEA) | A favor | En contra |
 |---|---|---|---|
-| Caución 1 día (BYMA) | 24,3% neta (24,2% TNA bruta; 21,8% TNA neta) | Garantía del mercado; la mejor tasa sin topes; volumen de $988.798 M | Se cobra al vencimiento; la tasa cambia cada día (ayer abrió en 22,8%) y la comisión (~2,42% anual) se come ~2,4 pp |
-| Caución 7 días | 24,0% neta (24,0% TNA bruta) | Fija la tasa una semana | Paga lo mismo que 1 día; volumen $21.482 M. A 14 días 25,2% neta, pero con solo $590 M operados |
-| Money market Balanz Capital MM | 19,9% (clase A) – 21,0% (clase D), TEA 30 días | Rescate en el día, sin comisión | Hoy sin dato a 7 días; 3,3 pp debajo de la caución neta (clase D) |
-| Otros money market grandes (TEA 7d) | Pionero Pesos Plus B 20,6%, Fima Premium B 20,4%, Mercado Fondo A 20,4% | Liquidez inmediata | 3,7 pp debajo de la caución; Fima y Pionero con cuotaparte del 30/11 |
-| Cuentas remuneradas | Fiwind 25% TNA (28,4% TEA), Ualá 24% (27,1%), Brubank 22% (24,6%) | Las mejores tasas de la lista | Topes de $750.000 a $2.000.000 y bonificaciones sin vigencia garantizada |
-| Money market en dólares | Balanz USD A 1,15%; IAM Retorno clase I 1,8% (TEA 30d) | Liquidez en dólares | Rendimiento casi nulo |
-| Caución en dólares 1 día | MEP 0,7% TNA; cable 3,0% TNA | Garantía del mercado | Con la comisión de caución el MEP queda negativo (−1,7%); el cable deja ~0,6% |
+| Caución 1 día (BYMA) | 23,8% neta (23,8% TNA bruta; 21,4% TNA neta) | Garantía del mercado; la mejor tasa sin topes; volumen de $687.778 M | Se cobra al vencimiento; la tasa cambia cada día (ayer 24,5%) y la comisión (~2,42% anual) se come ~2,4 pp |
+| Caución 7 días | 23,8% neta (23,8% TNA bruta) | Fija la tasa una semana | Paga lo mismo que 1 día; volumen $18.610 M. A 14 y 32 días, 23,5% TNA (23,4% y 23,2% neta) con poco volumen |
+| Money market Balanz Capital MM | 20,3% (clase A) – 21,4% (clase D), TEA de 1 día | Rescate en el día, sin comisión | Hoy sin dato a 7 ni 30 días (la tasa de 1 día es ruidosa); 2,4 pp debajo de la caución neta (clase D) |
+| Otros money market grandes (TEA 7d) | Pionero Pesos Plus B 20,6%, Fima Premium B 20,4% | Liquidez inmediata | 3,2–3,4 pp debajo de la caución; cuotaparte del 30/11. Mercado Fondo y FBA, solo dato de 1 día (21,0% y 20,9%) |
+| Cuentas remuneradas | Fiwind 25% TNA (28,4% TEA), Ualá 24% (27,1%), BICA y Brubank 22% (24,6%) | Las mejores tasas de la lista | Topes de $750.000 a $2.000.000 y bonificaciones sin vigencia garantizada |
+| Money market en dólares | Balanz USD 1,0% (A) – 1,1% (E); IAM Retorno clase I 1,7% (TEA 1 día) | Liquidez en dólares | Rendimiento casi nulo |
+| Caución en dólares 1 día | MEP 0,9% TNA; cable 1,9% TNA | Garantía del mercado | Con la comisión de caución (~2,42% anual) las dos quedan negativas (MEP −1,6%, cable −0,5%) |
 
-**Qué hay que creer:** el tramo diario no tiene apuesta cambiaria; la diferencia es operativa. La caución paga más solo si se renueva todos los días y las tasas cortas se sostienen (hoy subieron 1,4 pp); el money market da un resultado ~3–4 pp menor casi sin gestión.
+**Qué hay que creer:** el tramo diario no tiene apuesta cambiaria; la diferencia es operativa. La caución paga más solo si se renueva todos los días y las tasas cortas se sostienen (hoy bajó 0,7 pp); el money market da un resultado ~2–3 pp menor casi sin gestión.
 
 ### Tramo 30 días
 | Alternativa | Rinde | Comentario |
 |---|---|---|
-| LECAP T15E7 (43 días, vence 15/01) | 26,6% TEA; 25,2% neta (TEM neta 1,87%) | Se puede vender antes (con riesgo de precio). La comisión pesa 1,4 pp de TEA |
-| LECAP S29E7 (57 días, vence 29/01) | 27,8% TEA; 26,7% neta | Dos semanas más, +1,5 pp neto |
-| Plazo fijo mejor publicado (Banco BICA) | 24% TNA (26,8% TEA) | 1,6 pp más que la T15E7 neta (ayer 3,0 pp); no se puede cortar |
-| Plazo fijo bancos grandes | 17% (BBVA) a 21,75% (Macro) TNA | La T15E7 neta rinde entre 6,8 pp (BBVA) y 1,2 pp (Macro) más. Promedio BCRA: 21,4% TNA |
-| FCI renta fija (TEA 30 días) | Schroder Renta Plus B 27,0%; Schroder Crecimiento Dos B 26,9%; Balanz Capital Ahorro 23,2% (A) – 23,7% (B) | Rescate en 24–48 hs; sin dato a 7 días hoy |
-| CER corto X29E7 (57 días) | 0,4% real | Empata con la fija si la inflación promedia 2,0% mensual |
+| LECAP T15E7 (42 días, vence 15/01) | 28,2% TEA; 26,7% neta (TEM neta 1,96%) | Se puede vender antes (con riesgo de precio). La comisión pesa 1,4 pp de TEA |
+| LECAP S29E7 (56 días, vence 29/01) | 29,0% TEA; 27,9% neta | Dos semanas más, +1,2 pp neto; la más operada ($11.738 M) |
+| Plazo fijo mejor publicado (Banco BICA) | 24% TNA (26,8% TEA) | 0,1 pp más que la T15E7 neta (ayer 1,7 pp); no se puede cortar |
+| Plazo fijo bancos grandes | 17% (BBVA) a 21% (Provincia) TNA | La T15E7 neta rinde entre 8,3 pp (BBVA) y 3,6 pp (Provincia) más. Macro bajó de 21,75% a 20%. Promedio BCRA: 20,9% TNA |
+| FCI renta fija | Sin dato a 7 ni 30 días hoy | Solo hay rendimiento de 1 día (de −48% a +52% TEA), que no se usa |
+| CER corto X29E7 (56 días) | 1,3% real | Empata con la fija si la inflación promedia 2,0% mensual |
 
-- **A favor de la LECAP:** liquidez secundaria y, tras la suba de hoy, tasa por encima de todos los bancos grandes. **En contra:** a 43 días la comisión de compra pesa 1,4 pp; el plazo fijo de BICA sigue pagando más si se mantiene a término.
-- **Lo que hay que creer:** quedarse en pesos 30 días le gana al dólar si el A3500 no supera $1.650,98 (+2,0%) o el MEP no supera $1.685,37. El dollar linked D15E7 descuenta un A3500 de $1.646,36 y el futuro de diciembre $1.642,5: los dos quedan ahora debajo del equilibrio de la tasa fija (ayer estaban arriba).
+- **A favor de la LECAP:** liquidez secundaria y, tras la suba de hoy, tasa igual al mejor plazo fijo y arriba de todos los bancos grandes. **En contra:** a 42 días la comisión de compra pesa 1,4 pp; si se vende antes, el precio puede haber cambiado.
+- **Lo que hay que creer:** quedarse en pesos 30 días le gana al dólar si el A3500 no supera $1.650,90 (+2,1%) o el MEP no supera $1.691,02. El dollar linked D15E7 descuenta un A3500 de $1.649,82 al 15/01 y el futuro de diciembre $1.640: los dos quedan debajo del equilibrio de la tasa fija.
 
 ### Tramo 6 meses
-- **Tasa fija (T31Y7, 179 días):** 31,7% TEA, 31,3% neta (TEM 2,29%). La T30A7 (148 días) rinde 31,1% y la T30J7 (209 días) 33,1%.
-- **CER (TZXY7, 179 días):** 4,0% real. Empata con la tasa fija si la inflación promedia 1,96% mensual (26,6% anual). TZXM7 (marzo), TZXA7 (abril) y TZX27 (junio) piden 1,99%, 2,08% y 2,05%. Contra eso: el REM espera 1,66% mensual a 12 meses y el último IPC (octubre) fue 2,2%. Si la inflación promedia menos de ~2,0%, gana la tasa fija; si promedia más, gana el CER.
-- **Dollar linked:** D31M7 (31/03) descuenta un A3500 de $1.747,57 y TZV27 (30/06) $1.874,68, ~19% debajo del techo proyectado de la banda en cada fecha. D12M7 ($1.724,33) y D10Y7 ($1.799,90) operaron casi sin volumen (D10Y7, cero). Sirve como cobertura si se espera que el oficial suba más que esos valores.
-- **Dólares cortos:** AO27 rinde 2,7% (duration 0,9). AL30 y GD30 rinden 18,0% y 15,4% (duration ~1,4); AL29 y GD29, 16,3% y 14,8% (duration ~1,1). Riesgo país 985 (dato del 30/11).
-- **Qué hay que creer:** la tasa fija a 6 meses (31,7%) le gana al dólar si el A3500 queda debajo de $1.854,80 a fin de mayo (+14,6%), 18% debajo del techo proyectado ($2.268,20). El CER es la apuesta a inflación por encima de ~2% mensual; los bonos en dólares, a que el riesgo país se comprima.
+- **Tasa fija (T31Y7, 178 días):** 32,3% TEA, 31,9% neta (TEM 2,32%). La T30A7 (147 días) rinde 31,3% y la T30J7 (208 días) 33,1%.
+- **CER (TZXY7, 178 días):** 4,3% real. Empata con la tasa fija si la inflación promedia 1,97% mensual (26,8% anual). TZXM7 (marzo), TZXA7 (abril) y TZX27 (junio) piden 2,03%, 1,97% y 2,04%. Contra eso: el REM espera 1,66% mensual a 12 meses y el último IPC (octubre) fue 2,2%. Si la inflación promedia menos de ~2,0%, gana la tasa fija; si promedia más, gana el CER.
+- **Dollar linked:** D31M7 (31/03) descuenta un A3500 de $1.752,67 y TZV27 (30/06) $1.875,85, ~19% debajo del techo proyectado de la banda en cada fecha. D12M7 ($1.738,44) y D10Y7 ($1.800,47) operaron casi sin volumen (D10Y7, cero). Sirve como cobertura si se espera que el oficial suba más que esos valores.
+- **Dólares cortos:** AO27 rinde 2,6% (duration 0,9). AL30 y GD30 rinden 17,7% y 15,3% (duration ~1,4); AL29 y GD29, 15,4% y 13,2% (duration ~1,1). Riesgo país 969 (dato del 01/12, −16 pb).
+- **Qué hay que creer:** la tasa fija a 6 meses (32,3%) le gana al dólar si el A3500 queda debajo de $1.857,04 al 02/06 (+14,8%), 18% debajo del techo proyectado ($2.269,85). El CER es la apuesta a inflación por encima de ~2% mensual; los bonos en dólares, a que el riesgo país se comprima.
 
 ### Dólar: equilibrio y futuros
 | Plazo | A3500 de equilibrio (tasa fija) | Suba que empata | Techo de banda | Futuro más cercano | TEA implícita futuro vs TEA fija | Dólar sintético (anual) |
 |---|---|---|---|---|---|---|
-| 30 días (02/01) | $1.650,98 (MEP $1.685,37) | +2,0% | $2.035,74 | DIC26 $1.642,5 (30 días) | 18,9% vs 26,6% | +6,5% |
-| 90 días (03/03) | $1.722,07 (MEP $1.757,95) | +6,4% | $2.127,79 | FEB27 $1.707 (87 días) | 24,8% vs 28,2% | +2,8% |
-| 180 días (01/06) | $1.854,80 (MEP $1.893,44) | +14,6% | $2.268,20 | MAY27 $1.811,5 (181 días) | 25,4% vs 31,8% | +5,1% |
+| 30 días (03/01) | $1.650,90 (MEP $1.691,02) | +2,1% | $2.037,17 | DIC26 $1.640 (29 días) | 18,9% vs 28,2% | +7,8% |
+| 90 días (04/03) | $1.726,38 (MEP $1.768,34) | +6,7% | $2.129,28 | FEB27 $1.707 (86 días) | 25,7% vs 30,1% | +3,6% |
+| 180 días (02/06) | $1.857,04 (MEP $1.902,18) | +14,8% | $2.269,85 | MAY27 $1.817 (180 días) | 26,6% vs 32,3% | +4,5% |
 
-- **Curva de futuros (precios de ajuste del 01/12):** la tasa implícita que publica A3 va de 19,8% TNA (diciembre) a 24,7% (junio) y 25,5% (agosto); recién en noviembre 2027 llega a 33,7%. La devaluación implícita va de 1,4% (diciembre) a 11,9% (mayo) y 14,1% (junio). Todos los contratos están 19%–20% debajo del techo de la banda a su vencimiento (noviembre, 16%).
-- **Futuro vs tasa fija:** la tasa fija supera a la implícita en todos los plazos hasta octubre: 7,7 pp en diciembre, 3,4 pp en febrero, 6,4 pp en mayo. El dólar sintético anual queda entre 2,7% (octubre) y 6,5% (diciembre); en noviembre 2027 es −0,3%. De julio en adelante la "tasa fija mismo plazo" es la de la T30J7, porque la curva configurada no llega más lejos.
-- **Futuro vs dollar linked:** marzo ($1.743,5) queda 0,2% debajo del D31M7. Abril y junio están 1,2% y 1,4% debajo de lo que descuentan D10Y7 y TZV27: cubrirse con futuro sale algo más barato que con el bono. Ojo: el D10Y7 vence 10 días después que el ABR27 (parte de la diferencia es ese plazo extra) y no operó hoy.
-- **Volumen:** se concentra en diciembre (1,71 M contratos; interés abierto 2,30 M) y enero (0,59 M; 0,89 M). De febrero en adelante el volumen es bajo.
+- **Curva de futuros (precios de ajuste del 02/12):** la tasa implícita que publica A3 va de 20,2% TNA (diciembre) a 25,4% (mayo) y 26,4% (agosto); en noviembre 2027 llega a 33,9%. La devaluación implícita va de 1,4% (diciembre) a 12,3% (mayo) y 14,6% (junio). Todos los contratos están 19%–20% debajo del techo de la banda a su vencimiento (octubre, 19%; noviembre, 16%).
+- **Futuro vs tasa fija:** la tasa fija supera a la implícita en todos los plazos hasta octubre: 9,2 pp en diciembre, 4,5 pp en febrero, 5,7 pp en mayo. El dólar sintético anual queda entre 2,2% (octubre) y 7,8% (diciembre); en noviembre 2027 es −0,5%. La "tasa fija a 30 días" es la de la T15E7 (42 días), porque no hay LECAP más corta; de julio en adelante es la de la T30J7.
+- **Futuro vs dollar linked:** enero ($1.674) queda 0,6% arriba de lo que descuenta el D29E7 (nuevo en el monitor): para ese plazo, cubrirse con el bono sale algo más barato. Marzo queda 0,4% debajo del D31M7; abril y junio, 1,0% y 1,2% debajo del D10Y7 y el TZV27: ahí el futuro cubre algo más barato. Ojo: el D10Y7 vence 10 días después que el ABR27 y no operó hoy.
+- **Volumen:** se concentra en diciembre (1,23 M contratos; interés abierto 2,30 M) y enero (0,50 M; 0,94 M). Septiembre y noviembre 2027 operaron ~40.000 contratos cada uno, muy por encima de su interés abierto; el resto de la curva, poco.
 - **Cómo funciona:** el futuro exige garantías y ajusta diferencias diarias (si el dólar baja, el comprador repone margen). La comisión de futuros (0,10% + IVA) es un supuesto de referencia, no sale del tarifario de Balanz.
 
 ### Arbitrajes y relaciones
 | Relación | Hoy | Costo estimado | ¿Supera el costo? | Comentario |
 |---|---|---|---|---|
-| CCL vs MEP (canje) | +5,4% | 1,2% | **Sí** | Pasar de MEP a cable captura la diferencia (dos operaciones de bonos). |
-| Caución neta vs money market | +3,7 pp (vs 7d); +2,9 pp según el cálculo del monitor (vs TEA de 1 día) | incluido | **Sí** | La caución se cobra al vencimiento; el fondo se rescata en el día. |
-| LECAP + futuro DIC26 (30 días) | +0,52% en el período (6,5% anual en USD) | 0,25% | **Sí** | Pide margen y reposición diaria si el dólar baja. La tasa a 30 días es interpolada (la LECAP más corta vence a 43 días). |
-| LECAP + futuro FEB27 (87 días) | +0,65% (2,8% anual) | 0,25% | **Sí** | Futuro con poco volumen. |
-| LECAP + futuro MAY27 (181 días) | +2,49% (5,1% anual) | 0,25% | **Sí** | Futuro con poco volumen (1.403 contratos). |
-| Futuro MAR27 vs D31M7 | −0,2% | — | — | Sin diferencia relevante. |
-| Futuro ABR27 / JUN27 vs D10Y7 / TZV27 | −1,2% / −1,4% | — | — | El futuro cubre algo más barato que el dollar linked (ABR27 vs D10Y7 con 10 días de diferencia de plazo). |
-| MEP vs oficial minorista | +0,5% | 0,6% | No (y bloqueado) | La restricción cruzada de 90 días (Com. A 8336) impide el "rulo". |
-| MEP entre bonos (puntas) | −0,01% | 2,5% | No | Sin arbitraje entre AL30, GD30, AL29, GD29, AL35 y GD35. |
-| LECAP T15E7 vs plazo fijo BICA | −1,6 pp | — | No | El plazo fijo rinde más a término; la LECAP compensa con liquidez. |
-| Cripto (USDT) vs MEP | +5,5% | no modelado | Sin dato | No incluye spreads ni comisiones de los exchanges. |
-| Blue vs MEP | +0,7% | — | — | Informal, no operable por canales regulados. |
-| Ley NY vs ley Arg | AL rinde 1,3–2,6 pp más | — | — | Mayor spread en AL30/GD30 (259 pb), luego AE38/GD38 (247 pb); el menor en AL35/GD35 (127 pb). |
+| CCL vs MEP (canje) | +5,6% | 1,2% | **Sí** | Pasar de MEP a cable captura la diferencia (dos operaciones de bonos). |
+| Caución neta vs money market | +3,2 pp (vs 7d); +2,4 pp según el cálculo del monitor (vs TEA de 1 día) | incluido | **Sí** | La caución se cobra al vencimiento; el fondo se rescata en el día. |
+| LECAP + futuro DIC26 (29 días) | +0,60% en el período (7,8% anual en USD) | 0,25% | **Sí** | Pide margen y reposición diaria si el dólar baja. La tasa usada es la de la T15E7 (42 días). |
+| LECAP + futuro FEB27 (86 días) | +0,83% (3,6% anual) | 0,25% | **Sí** | Futuro con poco volumen. |
+| LECAP + futuro MAY27 (180 días) | +2,20% (4,5% anual) | 0,25% | **Sí** | Futuro con poco volumen (12.013 contratos). |
+| Futuro ENE27 vs D29E7 | +0,6% | — | — | Para enero, el dollar linked cubre algo más barato que el futuro. |
+| Futuro MAR27 vs D31M7 | −0,4% | — | — | Diferencia chica. |
+| Futuro ABR27 / JUN27 vs D10Y7 / TZV27 | −1,0% / −1,2% | — | — | El futuro cubre algo más barato que el dollar linked (ABR27 vs D10Y7 con 10 días de diferencia de plazo). |
+| MEP vs oficial minorista | +1,0% | 0,6% | Sí en números, pero bloqueado | La restricción cruzada de 90 días (Com. A 8336) impide el "rulo". |
+| MEP entre bonos (puntas) | −0,03% | 2,5% | No | Sin arbitraje entre AL30, GD30, AL29, GD29, AL35 y GD35. |
+| LECAP T15E7 vs plazo fijo BICA | −0,1 pp | — | No | Prácticamente empatados; la LECAP agrega liquidez. |
+| Cripto (USDT) vs MEP | +5,4% | no modelado | Sin dato | No incluye spreads ni comisiones de los exchanges. |
+| Blue vs MEP | +1,1% | — | — | Informal, no operable por canales regulados. |
+| Ley NY vs ley Arg | AL rinde 1,3–2,4 pp más | — | — | Mayor spread en AL30/GD30 (242 pb), luego AE38/GD38 (238 pb) y AL29/GD29 (225 pb); el menor en AL41/GD41 (132 pb). |
 
 ### Qué cambió desde ayer
-Comparado con el snapshot del martes 01/12 (11:44 hs):
-- **Dólares:** MEP −$2,23 (−0,1%) a $1.652,98; CCL −$4,62 a $1.742,64; A3500 +$10,78 (+0,7%) a $1.619,25; oficial minorista de $1.635 a $1.645. El blue bajó de $1.680 a $1.665 y el cripto de $1.754,56 a $1.743,07. El canje pasó de 5,6% a 5,4%.
-- **Tasa fija:** la TEA a 30 días pasó de 25,2% a 26,6% y la de 180 días de 31,0% a 31,7%; la suba del dólar que empata a 180 días subió de 14,3% a 14,6%.
-- **Futuros:** precios casi iguales (DIC26 de $1.643 a $1.642,5; MAY27 de $1.810 a $1.811,5), pero con el A3500 más alto la devaluación implícita bajó y el dólar sintético de diciembre pasó de −2,5% a +6,5% anual.
-- **Caución 1 día:** de 22,8% a 24,2% TNA en la apertura.
-- **CER:** breakevens estables en ~2,0% mensual; TZXY7 de 3,67% a 4,01% real, TZXM7 de 1,64% a 2,01%.
-- **Dollar linked:** el D31M7 subió su A3500 de equilibrio de $1.740,59 a $1.747,57 y el TZV27 de $1.864,94 a $1.874,68.
-- **Bonos en dólares:** mixto. AL30 de 18,6% a 18,0% y GD30 de 15,8% a 15,4%; AL29 de 15,8% a 16,3% y GD29 de 14,5% a 14,8%. Riesgo país sin dato nuevo (985 al 30/11).
-- **Macro:** BADLAR 22,1%, TAMAR 23,9% (desde 23,3%) y plazo fijo promedio 21,4% (desde 21,0%), todos al 30/11; reservas US$ 48.706 M (27/11).
+Comparado con el snapshot del miércoles 02/12 (11:58 hs):
+- **Dólares:** MEP +$7,21 (+0,4%) a $1.656,90; CCL +$10,57 (+0,6%) a $1.749,61; A3500 −$1,66 (−0,1%) a $1.617,59; oficial minorista de $1.645 a $1.640. El blue subió de $1.665 a $1.675 y el cripto de $1.743,07 a $1.745,91. El canje pasó de 5,4% a 5,6%.
+- **Tasa fija:** la TEA a 30 días pasó de 26,5% a 28,2% y la de 180 días de 31,9% a 32,3%; la suba del dólar que empata a 180 días subió de 14,6% a 14,8%.
+- **Futuros:** casi sin cambios en diciembre ($1.642,5 a $1.640) y algo arriba en el resto (MAY27 de $1.811,5 a $1.817). Con la tasa fija más alta, el sintético de diciembre pasó de 6,4% a 7,8% anual y el de febrero de 2,8% a 3,6%; el de mayo bajó de 5,2% a 4,5%.
+- **Caución 1 día:** de 24,5% a 23,8% TNA.
+- **CER:** breakevens estables en ~2,0% mensual; TZXY7 de 4,1% a 4,3% real, TZXA7 de 2,4% a 3,5%.
+- **Dollar linked:** el D31M7 subió su A3500 de equilibrio de $1.745,83 a $1.752,67 y el D12M7 de $1.724,52 a $1.738,44; TZV27 casi igual ($1.875,85).
+- **Bonos en dólares:** subieron (bajan las tasas), sobre todo los 2029: GD29 de 14,5% a 13,2% y AL29 de 16,1% a 15,4%; AL30 de 17,8% a 17,7% y GD30 en 15,3%, casi sin cambio. Riesgo país de 985 a 969.
+- **Macro:** BADLAR 23,3% (desde 22,1%), TAMAR 24,3% (desde 23,9%) y plazo fijo promedio 20,9% (desde 21,4%), todos al 01/12; reservas US$ 47.434 M al 30/11 (−US$ 1.272 M vs 27/11, típico de fin de mes).
 
 ### Datos con salvedades
-- **Especies nuevas sin configurar:** D29E7, S16F7 y S16L7 operaron con volumen. El D29E7 (LELINK, vence 29/01/2027 según la Res. Conjunta 67/2026 del Boletín Oficial) se agregó hoy a config y entra en la próxima corrida. Para S16F7 (vence 16/02/2027, TEM de emisión 2,20%) y S16L7 (16/07/2027, TEM 2,50%), licitadas el 26/11, el comunicado oficial no publica el pago final cada 100 VN: quedan sin configurar hasta tener ese dato.
+- **Especies nuevas sin configurar:** S16F7 (vence 16/02/2027) y S16L7 (16/07/2027), licitadas el 26/11, siguen sin el pago final cada 100 VN en una fuente oficial: quedan fuera de la curva. El D29E7 ya entró al monitor desde ayer.
 - **Fuentes con error:** ad_cauciones (sin impacto, se usó BYMA).
-- **FCI:** hoy no hay rendimiento a 7 días para los fondos Balanz ni para los de renta fija; se usa 30 días. Los rendimientos anualizados de 1 día de renta fija (de −48% a +52% TEA) no se usan. Balanz Institucional muestra 8,8% TEA a 30 días, atípico.
-- **Desfasajes:** A3500 y futuros del 01/12; riesgo país, BADLAR, TAMAR y plazo fijo promedio del 30/11; reservas del 27/11; IPC de octubre; cuotapartes de Fima y Pionero del 30/11. D10Y7 sin volumen y D12M7 casi sin volumen.
+- **FCI:** hoy no hay rendimiento a 7 ni 30 días para los fondos Balanz, Mercado Fondo, FBA ni para ningún fondo de renta fija; para Balanz MM se usa la TEA de 1 día (ruidosa). Fima y Pionero, con cuotaparte del 30/11.
+- **Desfasajes:** A3500 y futuros del 02/12; riesgo país, BADLAR, TAMAR y plazo fijo promedio del 01/12; reservas del 30/11; IPC de octubre. D10Y7 sin volumen y D12M7 casi sin volumen.
 - **Banda:** el techo más allá de diciembre está proyectado con el IPC de octubre (2,2%); el piso de diciembre es estimado. El techo de enero se publica tras el IPC de noviembre.
-- **Flujos de bonos en dólares:** AO27, AO28 y AN29 siguen sin verificar contra prospecto. En GD35/AL35, GD41/AL41 y GD46 está verificado el cupón vigente y la amortización, no el step-up futuro.
+- **Flujos de bonos en dólares:** AO27, AO28 y AN29 siguen sin verificar contra prospecto.
 - Las comisiones son las máximas publicadas por Balanz (la de futuros es un supuesto). Con tu tarifa real, los rendimientos netos mejoran.
