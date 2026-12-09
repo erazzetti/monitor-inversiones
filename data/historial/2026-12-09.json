@@ -1,0 +1,2153 @@
+{
+ "fecha": "2026-12-09",
+ "generado_utc": "2026-12-09T14:43:44",
+ "liquidacion": "2026-12-10",
+ "dia_habil": true,
+ "fuentes": {
+  "dolarapi": "ok",
+  "iol_worker": "ok",
+  "d912_bonds": "ok",
+  "d912_notes": "ok",
+  "d912_mep": "ok",
+  "byma_cauciones": "ok",
+  "ad_cauciones": "error",
+  "ad_plazofijo": "ok",
+  "ad_cuentas_remuneradas": "ok",
+  "ad_riesgo": "ok",
+  "ad_inflacion": "ok",
+  "ad_feriados": "ok",
+  "fci_mercadoDinero_hoy": "ok",
+  "fci_mercadoDinero_prev": "ok",
+  "fci_rentaFija_hoy": "ok",
+  "fci_rentaFija_prev": "ok",
+  "fci_mercadoDinero_d7": "ok",
+  "fci_mercadoDinero_d30": "ok",
+  "fci_rentaFija_d7": "ok",
+  "fci_rentaFija_d30": "ok",
+  "futuros_dlr": "ok",
+  "bcra": {
+   "reservas": "ok",
+   "tc_minorista": "ok",
+   "a3500": "ok",
+   "badlar": "ok",
+   "pf30_promedio": "ok",
+   "ipc_mensual": "ok",
+   "ipc_interanual": "ok",
+   "rem_12m": "ok",
+   "cer": "ok",
+   "uva": "ok",
+   "tamar": "ok",
+   "pase_1d_terceros": "ok"
+  }
+ },
+ "alertas": [
+  "Especies con volumen sin datos de emisión en config: S16F7, S16L7"
+ ],
+ "supuestos": [
+  "CER de liquidación (T-10 hábiles) = 876.3962 al 2026-11-24.",
+  "Comisiones Balanz (con IVA): letras 0.131%, bonos 0.615% por operación, caución ~2.42% anual.",
+  "Precios: último operado en BYMA vía data912 (plazo de liquidación 24 hs).",
+  "LECAP/BONCAP y CER se suponen mantenidos a vencimiento. Dollar linked: pago = 100 VN × A3500 al vencimiento.",
+  "Hard dollar: precio en dólares MEP (especie D) con cupón corrido incluido; flujos del monitor de bonos.",
+  "Techo de banda proyectado más allá de diciembre con el último IPC (2.2% mensual).",
+  "Impuestos persona humana: Exentos: intereses de plazo fijo (pesos y dólares desde 2026), títulos públicos (renta y compraventa), FCI abiertos con oferta pública. Cauciones: verificar con tu contador."
+ ],
+ "macro": {
+  "reservas": {
+   "fecha": "2026-12-02",
+   "valor": 48805.0
+  },
+  "a3500": {
+   "fecha": "2026-12-04",
+   "valor": 1619.0835
+  },
+  "badlar": {
+   "fecha": "2026-12-03",
+   "valor": 23.5625
+  },
+  "tamar": {
+   "fecha": "2026-12-03",
+   "valor": 24.75
+  },
+  "pf30_promedio": {
+   "fecha": "2026-12-03",
+   "valor": 21.67
+  },
+  "ipc_mensual": {
+   "fecha": "2026-10-31",
+   "valor": 2.2
+  },
+  "ipc_interanual": {
+   "fecha": "2026-10-31",
+   "valor": 33.1
+  },
+  "rem_12m": {
+   "fecha": "2026-11-30",
+   "valor": 23.5
+  },
+  "cer": {
+   "fecha": "2026-12-09",
+   "valor": 885.98411158462
+  },
+  "uva": {
+   "fecha": "2026-12-09",
+   "valor": 2229.3
+  },
+  "pase_1d_terceros": {
+   "fecha": "2026-12-03",
+   "valor": 24.24
+  },
+  "riesgo_pais": {
+   "fecha": "2026-12-08",
+   "valor": 898
+  },
+  "rem_12m_mensualizado": 0.0177,
+  "banda_hoy": {
+   "piso": 694.04,
+   "techo": 2001.73,
+   "proyectada": false
+  }
+ },
+ "dolares": {
+  "dolarapi": {
+   "oficial": {
+    "compra": 1595,
+    "venta": 1645,
+    "fecha": "2026-12-09T11:05:00.000Z"
+   },
+   "blue": {
+    "compra": 1640,
+    "venta": 1660,
+    "fecha": "2026-12-09T14:06:00.000Z"
+   },
+   "bolsa": {
+    "compra": 1650.9,
+    "venta": 1653.6,
+    "fecha": "2026-12-09T14:06:00.000Z"
+   },
+   "contadoconliqui": {
+    "compra": 1747.6,
+    "venta": 1748.6,
+    "fecha": "2026-12-09T14:06:00.000Z"
+   },
+   "mayorista": {
+    "compra": 1613,
+    "venta": 1622,
+    "fecha": "2026-12-09T10:16:00.000Z"
+   },
+   "cripto": {
+    "compra": 1739.02,
+    "venta": 1745.65,
+    "fecha": "2026-12-09T14:06:00.000Z"
+   },
+   "tarjeta": {
+    "compra": 2073.5,
+    "venta": 2138.5,
+    "fecha": "2026-12-09T11:05:00.000Z"
+   }
+  },
+  "implicitos_bonos": {
+   "AL30": {
+    "mep": 1652.6,
+    "ccl": 1749.4,
+    "mep_compra": 1653.44,
+    "mep_venta": 1652.22
+   },
+   "GD30": {
+    "mep": 1652.33,
+    "ccl": 1747.77,
+    "mep_compra": 1652.64,
+    "mep_venta": 1651.15
+   },
+   "AL29": {
+    "mep": 1648.66,
+    "ccl": 1747.56,
+    "mep_compra": 1654.08,
+    "mep_venta": 1650.16
+   },
+   "GD29": {
+    "mep": 1654.18,
+    "ccl": 1747.82,
+    "mep_compra": 1654.18,
+    "mep_venta": 1651.64
+   },
+   "AL35": {
+    "mep": 1655.49,
+    "ccl": 1750.85,
+    "mep_compra": 1654.92,
+    "mep_venta": 1651.04
+   },
+   "GD35": {
+    "mep": 1653.07,
+    "ccl": 1748.43,
+    "mep_compra": 1655.72,
+    "mep_venta": 1649.16
+   }
+  },
+  "mep_ref": 1652.6,
+  "ccl_ref": 1749.4,
+  "a3500": 1619.0835,
+  "oficial_minorista": 1645,
+  "brechas": {
+   "mep_vs_oficial": 0.0046,
+   "mep_vs_a3500": 0.0207,
+   "ccl_vs_mep": 0.0586,
+   "blue_vs_mep": 0.0045,
+   "cripto_vs_mep": 0.0563
+  },
+  "distancia_techo_banda": 0.2363
+ },
+ "diagnostico_fci": {
+  "mercadoDinero_d7": {
+   "fecha_pedida": "2026-12-02",
+   "registros": 28,
+   "fechas": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-02"
+   ]
+  },
+  "mercadoDinero_d30": {
+   "fecha_pedida": "2026-11-09",
+   "registros": 30,
+   "fechas": [
+    "2026-11-03",
+    "2026-11-05"
+   ]
+  },
+  "rentaFija_d7": {
+   "fecha_pedida": "2026-12-02",
+   "registros": 70,
+   "fechas": [
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02"
+   ]
+  },
+  "rentaFija_d30": {
+   "fecha_pedida": "2026-11-09",
+   "registros": 86,
+   "fechas": [
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05"
+   ]
+  }
+ },
+ "tramos": {
+  "disponible": {
+   "fci_mm_pesos": [
+    {
+     "fondo": "Mercado Fondo - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 9988041048055.9,
+     "horizonte": "corto",
+     "tna_1d": 0.194,
+     "tea_1d": 0.214,
+     "dias_1d": 1,
+     "rend_1d": 0.000531,
+     "tna_7d": 0.19,
+     "tea_7d": 0.2089,
+     "dias_7d": 7,
+     "rend_7d": 0.003644
+    },
+    {
+     "fondo": "Fima Premium - Clase B",
+     "fecha": "2026-12-03",
+     "patrimonio": 4848759792735.16,
+     "horizonte": "corto",
+     "tna_1d": 0.1912,
+     "tea_1d": 0.2106,
+     "dias_1d": 1,
+     "rend_1d": 0.000524,
+     "tna_7d": 0.1877,
+     "tea_7d": 0.206,
+     "dias_7d": 7,
+     "rend_7d": 0.003599,
+     "tna_30d": 0.19,
+     "tea_30d": 0.2076,
+     "dias_30d": 28,
+     "rend_30d": 0.014579
+    },
+    {
+     "fondo": "Fima Premium - Clase A",
+     "fecha": "2026-12-03",
+     "patrimonio": 3850928884243.08,
+     "horizonte": "corto",
+     "tna_1d": 0.1764,
+     "tea_1d": 0.1929,
+     "dias_1d": 1,
+     "rend_1d": 0.000483,
+     "tna_7d": 0.1729,
+     "tea_7d": 0.1884,
+     "dias_7d": 7,
+     "rend_7d": 0.003316,
+     "tna_30d": 0.1751,
+     "tea_30d": 0.19,
+     "dias_30d": 28,
+     "rend_30d": 0.013434
+    },
+    {
+     "fondo": "FBA Money Market Pesos - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 3809848523682.48,
+     "horizonte": "corto",
+     "tna_1d": 0.1925,
+     "tea_1d": 0.2122,
+     "dias_1d": 1,
+     "rend_1d": 0.000527,
+     "tna_7d": 0.1884,
+     "tea_7d": 0.2069,
+     "dias_7d": 7,
+     "rend_7d": 0.003613
+    },
+    {
+     "fondo": "Pionero Pesos Plus - Clase B",
+     "fecha": "2026-12-03",
+     "patrimonio": 2607525634020.29,
+     "horizonte": "corto",
+     "tna_1d": 0.1932,
+     "tea_1d": 0.2131,
+     "dias_1d": 1,
+     "rend_1d": 0.000529,
+     "tna_7d": 0.1901,
+     "tea_7d": 0.2089,
+     "dias_7d": 7,
+     "rend_7d": 0.003645,
+     "tna_30d": 0.1918,
+     "tea_30d": 0.2098,
+     "dias_30d": 28,
+     "rend_30d": 0.014715
+    },
+    {
+     "fondo": "Pellegrini Renta Pesos - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 2498070222912.8,
+     "horizonte": "corto",
+     "tna_1d": 0.218,
+     "tea_1d": 0.2435,
+     "dias_1d": 1,
+     "rend_1d": 0.000597,
+     "tna_7d": 0.2136,
+     "tea_7d": 0.2376,
+     "dias_7d": 7,
+     "rend_7d": 0.004097
+    },
+    {
+     "fondo": "Balanz Capital Money Market - Clase D",
+     "fecha": "2026-12-04",
+     "patrimonio": 380470596678.89,
+     "horizonte": "corto",
+     "tna_1d": 0.2011,
+     "tea_1d": 0.2227,
+     "dias_1d": 1,
+     "rend_1d": 0.000551,
+     "tna_7d": 0.1957,
+     "tea_7d": 0.2158,
+     "dias_7d": 7,
+     "rend_7d": 0.003754
+    },
+    {
+     "fondo": "Balanz Capital Money Market - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 224322479525.73,
+     "horizonte": "corto",
+     "tna_1d": 0.1921,
+     "tea_1d": 0.2117,
+     "dias_1d": 1,
+     "rend_1d": 0.000526,
+     "tna_7d": 0.1867,
+     "tea_7d": 0.2049,
+     "dias_7d": 7,
+     "rend_7d": 0.003581
+    },
+    {
+     "fondo": "Balanz Capital Money Market - Clase C",
+     "fecha": "2026-12-04",
+     "patrimonio": 131396155438.87,
+     "horizonte": "corto",
+     "tna_1d": 0.2001,
+     "tea_1d": 0.2215,
+     "dias_1d": 1,
+     "rend_1d": 0.000548,
+     "tna_7d": 0.1947,
+     "tea_7d": 0.2146,
+     "dias_7d": 7,
+     "rend_7d": 0.003735
+    },
+    {
+     "fondo": "Balanz Capital Money Market - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 95681782181.58,
+     "horizonte": "corto",
+     "tna_1d": 0.1971,
+     "tea_1d": 0.2178,
+     "dias_1d": 1,
+     "rend_1d": 0.00054,
+     "tna_7d": 0.1917,
+     "tea_7d": 0.2109,
+     "dias_7d": 7,
+     "rend_7d": 0.003677
+    }
+   ],
+   "cuentas_remuneradas": [
+    {
+     "entidad": "FIWIND",
+     "tna": 0.25,
+     "tea": 0.2839,
+     "tope": 750000,
+     "condiciones": "Bonificación sin vigencia garantizada; puede ser modificada o descontinuada."
+    },
+    {
+     "entidad": "UALA PLUS 2",
+     "tna": 0.24,
+     "tea": 0.2711,
+     "tope": 1000000,
+     "condiciones": "Sumá $500.000 en ciertas operaciones."
+    },
+    {
+     "entidad": "BICA CUENTA POSITIVA 4",
+     "tna": 0.22,
+     "tea": 0.246,
+     "tope": 750000,
+     "condiciones": "de $1 hasta $750.000"
+    },
+    {
+     "entidad": "BRUBANK CUENTA MAX SELECCIONADA",
+     "tna": 0.22,
+     "tea": 0.246,
+     "tope": 2000000,
+     "condiciones": "Cuenta Max, solo cartera seleccionada hasta $2.000.000"
+    },
+    {
+     "entidad": "CRESIUM",
+     "tna": 0.2123,
+     "tea": 0.2364,
+     "tope": 0,
+     "condiciones": "Solo Personas Jurídicas."
+    },
+    {
+     "entidad": "REBA",
+     "tna": 0.21,
+     "tea": 0.2336,
+     "tope": 1000000,
+     "condiciones": ""
+    },
+    {
+     "entidad": "CARREFOUR BANCO",
+     "tna": 0.2,
+     "tea": 0.2213,
+     "tope": 0,
+     "condiciones": "Permite ingresar $ 4.876.800 / mes"
+    },
+    {
+     "entidad": "NARANJA X",
+     "tna": 0.2,
+     "tea": 0.2213,
+     "tope": 1000000,
+     "condiciones": ""
+    }
+   ],
+   "caucion": {
+    "fuente": "BYMA (datos abiertos), cauciones con volumen; TNA = precio de ajuste",
+    "tasas": [
+     {
+      "plazo": 1,
+      "tna": 0.233,
+      "fecha": "2026-12-10",
+      "volumen": 781512683072,
+      "moneda": "ARS",
+      "tna_neta": 0.2088,
+      "tea_neta": 0.2321
+     },
+     {
+      "plazo": 2,
+      "tna": 0.225,
+      "fecha": "2026-12-11",
+      "volumen": 3476184586,
+      "moneda": "ARS",
+      "tna_neta": 0.2008,
+      "tea_neta": 0.2222
+     },
+     {
+      "plazo": 5,
+      "tna": 0.233,
+      "fecha": "2026-12-14",
+      "volumen": 3854757252,
+      "moneda": "ARS",
+      "tna_neta": 0.2088,
+      "tea_neta": 0.2318
+     },
+     {
+      "plazo": 6,
+      "tna": 0.245,
+      "fecha": "2026-12-15",
+      "volumen": 3098297248,
+      "moneda": "ARS",
+      "tna_neta": 0.2208,
+      "tea_neta": 0.2466
+     },
+     {
+      "plazo": 7,
+      "tna": 0.235,
+      "fecha": "2026-12-16",
+      "volumen": 45872432229,
+      "moneda": "ARS",
+      "tna_neta": 0.2108,
+      "tea_neta": 0.2341
+     },
+     {
+      "plazo": 30,
+      "tna": 0.245,
+      "fecha": "2027-01-08",
+      "volumen": 1045880074,
+      "moneda": "ARS",
+      "tna_neta": 0.2208,
+      "tea_neta": 0.2446
+     }
+    ],
+    "usd": [
+     {
+      "plazo": 1,
+      "tna": 0.0365,
+      "fecha": "2026-12-10",
+      "volumen": 20707605,
+      "moneda": "EXT"
+     },
+     {
+      "plazo": 1,
+      "tna": 0.0092,
+      "fecha": "2026-12-10",
+      "volumen": 251726290.0,
+      "moneda": "USD"
+     }
+    ],
+    "plazos_operados": 22
+   },
+   "fci_mm_usd": [
+    {
+     "fondo": "Fima Premium Dólares - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 2240354996.26,
+     "horizonte": "corto",
+     "tna_1d": 0.0047,
+     "tea_1d": 0.0047,
+     "dias_1d": 1,
+     "rend_1d": 1.3e-05,
+     "tna_7d": 0.0048,
+     "tea_7d": 0.0048,
+     "dias_7d": 7,
+     "rend_7d": 9.3e-05,
+     "tna_30d": 0.0055,
+     "tea_30d": 0.0055,
+     "dias_30d": 29,
+     "rend_30d": 0.000436
+    },
+    {
+     "fondo": "Superfondo Ahorro en Dólares - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 1304852715.37,
+     "horizonte": "corto",
+     "tna_1d": 0.0047,
+     "tea_1d": 0.0047,
+     "dias_1d": 1,
+     "rend_1d": 1.3e-05,
+     "tna_7d": 0.005,
+     "tea_7d": 0.005,
+     "dias_7d": 7,
+     "rend_7d": 9.5e-05
+    },
+    {
+     "fondo": "IAM Retorno Dólares - Clase I",
+     "fecha": "2026-12-04",
+     "patrimonio": 1087955055.14,
+     "horizonte": "corto",
+     "tna_1d": 0.0168,
+     "tea_1d": 0.017,
+     "dias_1d": 1,
+     "rend_1d": 4.6e-05,
+     "tna_7d": 0.0172,
+     "tea_7d": 0.0173,
+     "dias_7d": 7,
+     "rend_7d": 0.000329
+    },
+    {
+     "fondo": "Superfondo Ahorro en Dólares - Clase I",
+     "fecha": "2026-12-04",
+     "patrimonio": 438280305.69,
+     "horizonte": "corto",
+     "tna_1d": 0.005,
+     "tea_1d": 0.005,
+     "dias_1d": 1,
+     "rend_1d": 1.4e-05
+    },
+    {
+     "fondo": "Pionero Money Market Dólar - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 437500391.64,
+     "horizonte": "corto",
+     "tna_1d": 0.0061,
+     "tea_1d": 0.0061,
+     "dias_1d": 1,
+     "rend_1d": 1.7e-05,
+     "tna_7d": 0.0064,
+     "tea_7d": 0.0064,
+     "dias_7d": 4,
+     "rend_7d": 7e-05
+    },
+    {
+     "fondo": "MEGAQM Liquidez Dólar - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 373870551.91,
+     "horizonte": "corto",
+     "tna_1d": 0.0097,
+     "tea_1d": 0.0097,
+     "dias_1d": 1,
+     "rend_1d": 2.6e-05
+    },
+    {
+     "fondo": "Balanz Money Market USD - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 183581308.82,
+     "horizonte": "corto",
+     "tna_1d": 0.0089,
+     "tea_1d": 0.0089,
+     "dias_1d": 1,
+     "rend_1d": 2.4e-05
+    },
+    {
+     "fondo": "Balanz Money Market USD - Clase C",
+     "fecha": "2026-12-04",
+     "patrimonio": 129721446.01,
+     "horizonte": "corto",
+     "tna_1d": 0.0092,
+     "tea_1d": 0.0093,
+     "dias_1d": 1,
+     "rend_1d": 2.5e-05
+    },
+    {
+     "fondo": "Balanz Money Market USD - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 76099012.52,
+     "horizonte": "corto",
+     "tna_1d": 0.0092,
+     "tea_1d": 0.0093,
+     "dias_1d": 1,
+     "rend_1d": 2.5e-05
+    },
+    {
+     "fondo": "Balanz Money Market USD - Clase E",
+     "fecha": "2026-12-04",
+     "patrimonio": 5628751.52,
+     "horizonte": "corto",
+     "tna_1d": 0.0093,
+     "tea_1d": 0.0094,
+     "dias_1d": 1,
+     "rend_1d": 2.6e-05
+    }
+   ]
+  },
+  "dias_30": {
+   "plazo_fijo": {
+    "promedio_bcra_tna": 0.2167,
+    "mejor": {
+     "banco": "BANCO BICA S.A.",
+     "tna_30d": 0.24,
+     "tea_30d": 0.2683,
+     "tna_no_clientes": 0.24,
+     "destacado": false
+    },
+    "bancos": [
+     {
+      "banco": "BANCO DE LA PROVINCIA DE BUENOS AIRES",
+      "tna_30d": 0.21,
+      "tea_30d": 0.2315,
+      "tna_no_clientes": 0.22,
+      "destacado": true
+     },
+     {
+      "banco": "BANCO MACRO S.A.",
+      "tna_30d": 0.2,
+      "tea_30d": 0.2194,
+      "tna_no_clientes": null,
+      "destacado": true
+     },
+     {
+      "banco": "BANCO DE LA NACION ARGENTINA",
+      "tna_30d": 0.1925,
+      "tea_30d": 0.2105,
+      "tna_no_clientes": null,
+      "destacado": true
+     },
+     {
+      "banco": "BANCO DE GALICIA Y BUENOS AIRES S.A.",
+      "tna_30d": 0.1825,
+      "tea_30d": 0.1986,
+      "tna_no_clientes": null,
+      "destacado": true
+     },
+     {
+      "banco": "BANCO SANTANDER ARGENTINA S.A.",
+      "tna_30d": 0.18,
+      "tea_30d": 0.1956,
+      "tna_no_clientes": null,
+      "destacado": true
+     },
+     {
+      "banco": "BANCO BBVA ARGENTINA S.A.",
+      "tna_30d": 0.17,
+      "tea_30d": 0.1839,
+      "tna_no_clientes": null,
+      "destacado": true
+     }
+    ]
+   },
+   "lecap": [
+    {
+     "ticker": "T15E7",
+     "vto": "2027-01-15",
+     "dias": 36,
+     "precio": 157.22,
+     "pago": 161.104,
+     "tna": 0.2505,
+     "tea": 0.2807,
+     "tem": 0.0205,
+     "tea_neta": 0.2638,
+     "tem_neta": 0.0194,
+     "volumen": 874502248.0
+    },
+    {
+     "ticker": "S29E7",
+     "vto": "2027-01-29",
+     "dias": 50,
+     "precio": 107.805,
+     "pago": 111.685,
+     "tna": 0.2627,
+     "tea": 0.2945,
+     "tem": 0.0214,
+     "tea_neta": 0.2822,
+     "tem_neta": 0.0206,
+     "volumen": 2966139243.0,
+     "desvio_tem_vs_vecinos": 0.00063
+    }
+   ],
+   "tea_fija_interp_30d": 0.2807,
+   "fci_renta_fija": [
+    {
+     "fondo": "Supergestion Mix VI - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 953380611287.61,
+     "horizonte": "corto",
+     "tna_1d": 1.2234,
+     "tea_1d": 2.3919,
+     "dias_1d": 1,
+     "rend_1d": 0.003352,
+     "tna_7d": 0.2777,
+     "tea_7d": 0.3192,
+     "dias_7d": 7,
+     "rend_7d": 0.005327
+    },
+    {
+     "fondo": "Schroder Crecimiento Dos - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 801725025558.23,
+     "horizonte": "flex",
+     "tna_1d": 1.2228,
+     "tea_1d": 2.3899,
+     "dias_1d": 1,
+     "rend_1d": 0.00335,
+     "tna_7d": 0.4911,
+     "tea_7d": 0.6304,
+     "dias_7d": 7,
+     "rend_7d": 0.009419
+    },
+    {
+     "fondo": "Balanz Capital Ahorro - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 427178715532.71,
+     "horizonte": "corto",
+     "tna_1d": 1.1143,
+     "tea_1d": 2.0424,
+     "dias_1d": 1,
+     "rend_1d": 0.003053,
+     "tna_7d": 0.2744,
+     "tea_7d": 0.3148,
+     "dias_7d": 7,
+     "rend_7d": 0.005263
+    },
+    {
+     "fondo": "Superfondo Renta Fija - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 419310081318.85,
+     "horizonte": "largo",
+     "tna_1d": 1.3074,
+     "tea_1d": 2.688,
+     "dias_1d": 1,
+     "rend_1d": 0.003582,
+     "tna_7d": 0.2182,
+     "tea_7d": 0.2433,
+     "dias_7d": 7,
+     "rend_7d": 0.004184
+    },
+    {
+     "fondo": "Schroder Renta Plus - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 349860051030.21,
+     "horizonte": "corto",
+     "tna_1d": 1.1622,
+     "tea_1d": 2.191,
+     "dias_1d": 1,
+     "rend_1d": 0.003184,
+     "tna_7d": 0.2948,
+     "tea_7d": 0.3418,
+     "dias_7d": 7,
+     "rend_7d": 0.005654
+    },
+    {
+     "fondo": "Pellegrini Crecimiento - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 345372723783.31,
+     "horizonte": "medio",
+     "tna_1d": 2.2261,
+     "tea_1d": 8.2012,
+     "dias_1d": 1,
+     "rend_1d": 0.006099,
+     "tna_7d": 0.3402,
+     "tea_7d": 0.4036,
+     "dias_7d": 7,
+     "rend_7d": 0.006524
+    },
+    {
+     "fondo": "Balanz Institucional - Clase A",
+     "fecha": "2026-12-04",
+     "patrimonio": 115409694742.83,
+     "horizonte": "medio",
+     "tna_1d": 1.7418,
+     "tea_1d": 4.6839,
+     "dias_1d": 1,
+     "rend_1d": 0.004772,
+     "tna_7d": 0.2536,
+     "tea_7d": 0.2879,
+     "dias_7d": 7,
+     "rend_7d": 0.004864
+    },
+    {
+     "fondo": "Balanz Capital Ahorro - Clase B",
+     "fecha": "2026-12-04",
+     "patrimonio": 114856252474.51,
+     "horizonte": "corto",
+     "tna_1d": 1.1344,
+     "tea_1d": 2.1039,
+     "dias_1d": 1,
+     "rend_1d": 0.003108,
+     "tna_7d": 0.2796,
+     "tea_7d": 0.3216,
+     "dias_7d": 7,
+     "rend_7d": 0.005362
+    },
+    {
+     "fondo": "Balanz Capital Renta Fija - Clase D",
+     "fecha": "2026-12-04",
+     "patrimonio": 113006597482.32,
+     "horizonte": "medio",
+     "tna_1d": 1.4609,
+     "tea_1d": 3.2971,
+     "dias_1d": 1,
+     "rend_1d": 0.004002,
+     "tna_7d": 0.486,
+     "tea_7d": 0.6242,
+     "dias_7d": 3,
+     "rend_7d": 0.003994
+    }
+   ]
+  },
+  "meses_6": {
+   "lecap_boncap": [
+    {
+     "ticker": "T30A7",
+     "vto": "2027-04-30",
+     "dias": 141,
+     "precio": 141.599,
+     "pago": 157.341,
+     "tna": 0.2878,
+     "tea": 0.3138,
+     "tem": 0.0227,
+     "tea_neta": 0.3093,
+     "tem_neta": 0.0224,
+     "volumen": 7011791867.0,
+     "desvio_tem_vs_vecinos": 0.00013
+    },
+    {
+     "ticker": "T31Y7",
+     "vto": "2027-05-31",
+     "dias": 172,
+     "precio": 132.851,
+     "pago": 151.563,
+     "tna": 0.2989,
+     "tea": 0.3226,
+     "tem": 0.0232,
+     "tea_neta": 0.319,
+     "tem_neta": 0.023,
+     "volumen": 338130836.0,
+     "desvio_tem_vs_vecinos": 0.00014
+    },
+    {
+     "ticker": "T30J7",
+     "vto": "2027-06-30",
+     "dias": 202,
+     "precio": 133.499,
+     "pago": 156.037,
+     "tna": 0.3051,
+     "tea": 0.3256,
+     "tem": 0.0234,
+     "tea_neta": 0.3225,
+     "tem_neta": 0.0232,
+     "volumen": 569660320.0
+    }
+   ],
+   "tea_fija_interp_180d": 0.3234,
+   "cer": [
+    {
+     "ticker": "TZXM7",
+     "vto": "2027-03-31",
+     "dias": 111,
+     "precio": 240.05,
+     "valor_tecnico": 242.556,
+     "tir_real": 0.0347,
+     "tea_fija_mismo_plazo": 0.3033,
+     "inflacion_breakeven_anual": 0.2595,
+     "inflacion_breakeven_mensual": 0.0191,
+     "volumen": 158813329.0
+    },
+    {
+     "ticker": "TZXA7",
+     "vto": "2027-04-30",
+     "dias": 141,
+     "precio": 132.9,
+     "valor_tecnico": 134.438,
+     "tir_real": 0.0302,
+     "tea_fija_mismo_plazo": 0.3138,
+     "inflacion_breakeven_anual": 0.2753,
+     "inflacion_breakeven_mensual": 0.0202,
+     "volumen": 74047680.0
+    },
+    {
+     "ticker": "TZXY7",
+     "vto": "2027-05-31",
+     "dias": 172,
+     "precio": 130.15,
+     "valor_tecnico": 132.852,
+     "tir_real": 0.0446,
+     "tea_fija_mismo_plazo": 0.3226,
+     "inflacion_breakeven_anual": 0.2662,
+     "inflacion_breakeven_mensual": 0.0196,
+     "volumen": 97160126.0
+    },
+    {
+     "ticker": "TZX27",
+     "vto": "2027-06-30",
+     "dias": 202,
+     "precio": 426.7,
+     "valor_tecnico": 437.35,
+     "tir_real": 0.0456,
+     "tea_fija_mismo_plazo": 0.3256,
+     "inflacion_breakeven_anual": 0.2678,
+     "inflacion_breakeven_mensual": 0.0197,
+     "volumen": 19216365.0
+    },
+    {
+     "ticker": "TZXS7",
+     "vto": "2027-09-30",
+     "dias": 294,
+     "precio": 115.35,
+     "valor_tecnico": 121.207,
+     "tir_real": 0.0634,
+     "tea_fija_mismo_plazo": 0.3256,
+     "inflacion_breakeven_anual": 0.2466,
+     "inflacion_breakeven_mensual": 0.0183,
+     "volumen": 37358735.0
+    }
+   ],
+   "dollar_linked": [
+    {
+     "ticker": "D12M7",
+     "vto": "2027-03-12",
+     "dias": 92,
+     "precio": 160500.0,
+     "tir_usd_oficial": 0.0353,
+     "tea_fija_mismo_plazo": 0.2966,
+     "devaluacion_implicita_anual": 0.2524,
+     "a3500_breakeven_vto": 1713.6,
+     "techo_banda_vto": 2141.27,
+     "techo_proyectado": true,
+     "be_vs_techo": -0.1997,
+     "volumen": 762.0
+    },
+    {
+     "ticker": "D31M7",
+     "vto": "2027-03-31",
+     "dias": 111,
+     "precio": 162000.0,
+     "tir_usd_oficial": -0.0019,
+     "tea_fija_mismo_plazo": 0.3033,
+     "devaluacion_implicita_anual": 0.3057,
+     "a3500_breakeven_vto": 1755.9,
+     "techo_banda_vto": 2170.02,
+     "techo_proyectado": true,
+     "be_vs_techo": -0.1908,
+     "volumen": 4003.0
+    },
+    {
+     "ticker": "D10Y7",
+     "vto": "2027-05-10",
+     "dias": 151,
+     "precio": 161000.0,
+     "tir_usd_oficial": 0.0137,
+     "tea_fija_mismo_plazo": 0.3166,
+     "devaluacion_implicita_anual": 0.2989,
+     "a3500_breakeven_vto": 1804.05,
+     "techo_banda_vto": 2233.39,
+     "techo_proyectado": true,
+     "be_vs_techo": -0.1922,
+     "volumen": 0.0
+    },
+    {
+     "ticker": "TZV27",
+     "vto": "2027-06-30",
+     "dias": 202,
+     "precio": 160800.0,
+     "tir_usd_oficial": 0.0125,
+     "tea_fija_mismo_plazo": 0.3256,
+     "devaluacion_implicita_anual": 0.3092,
+     "a3500_breakeven_vto": 1879.46,
+     "techo_banda_vto": 2316.42,
+     "techo_proyectado": true,
+     "be_vs_techo": -0.1886,
+     "volumen": 1147.0
+    }
+   ],
+   "usd_cortos": [
+    {
+     "ticker": "AO27",
+     "ley": "Arg",
+     "precio_usd": 103.35,
+     "tir": 0.0185,
+     "dur_mod": 0.85,
+     "vto": "2027-10-29",
+     "volumen_ars": 334998.0,
+     "flujos_verificados": false,
+     "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+    },
+    {
+     "ticker": "AL29",
+     "ley": "Arg",
+     "precio_usd": 52.57,
+     "tir": 0.1237,
+     "dur_mod": 1.1,
+     "vto": "2029-07-09",
+     "volumen_ars": 80321.0,
+     "flujos_verificados": true,
+     "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
+    },
+    {
+     "ticker": "AL30",
+     "ley": "Arg",
+     "precio_usd": 51.67,
+     "tir": 0.1507,
+     "dur_mod": 1.43,
+     "vto": "2030-07-10",
+     "volumen_ars": 32745765.0,
+     "flujos_verificados": true,
+     "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
+    },
+    {
+     "ticker": "AO28",
+     "ley": "Arg",
+     "precio_usd": 82.5,
+     "tir": 0.1835,
+     "dur_mod": 1.5,
+     "vto": "2028-10-31",
+     "volumen_ars": 887309.0,
+     "flujos_verificados": false,
+     "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+    },
+    {
+     "ticker": "AN29",
+     "ley": "Arg",
+     "precio_usd": 75.18,
+     "tir": 0.1874,
+     "dur_mod": 2.24,
+     "vto": "2029-11-30",
+     "volumen_ars": 184051.0,
+     "flujos_verificados": false,
+     "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+    },
+    {
+     "ticker": "GD29",
+     "ley": "NY",
+     "precio_usd": 53.38,
+     "tir": 0.11,
+     "dur_mod": 1.12,
+     "vto": "2029-07-09",
+     "volumen_ars": 42807.0,
+     "flujos_verificados": true,
+     "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
+    },
+    {
+     "ticker": "GD30",
+     "ley": "NY",
+     "precio_usd": 53.47,
+     "tir": 0.1272,
+     "dur_mod": 1.48,
+     "vto": "2030-07-10",
+     "volumen_ars": 2335636.0,
+     "flujos_verificados": true,
+     "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
+    }
+   ]
+  }
+ },
+ "curvas": {
+  "fija": [
+   {
+    "ticker": "T15E7",
+    "vto": "2027-01-15",
+    "dias": 36,
+    "precio": 157.22,
+    "pago": 161.104,
+    "tna": 0.2505,
+    "tea": 0.2807,
+    "tem": 0.0205,
+    "tea_neta": 0.2638,
+    "tem_neta": 0.0194,
+    "volumen": 874502248.0
+   },
+   {
+    "ticker": "S29E7",
+    "vto": "2027-01-29",
+    "dias": 50,
+    "precio": 107.805,
+    "pago": 111.685,
+    "tna": 0.2627,
+    "tea": 0.2945,
+    "tem": 0.0214,
+    "tea_neta": 0.2822,
+    "tem_neta": 0.0206,
+    "volumen": 2966139243.0,
+    "desvio_tem_vs_vecinos": 0.00063
+   },
+   {
+    "ticker": "S26F7",
+    "vto": "2027-02-26",
+    "dias": 78,
+    "precio": 102.6,
+    "pago": 108.368,
+    "tna": 0.2631,
+    "tea": 0.2917,
+    "tem": 0.0213,
+    "tea_neta": 0.2838,
+    "tem_neta": 0.0207,
+    "volumen": 260632245.0,
+    "desvio_tem_vs_vecinos": -0.0005
+   },
+   {
+    "ticker": "T30A7",
+    "vto": "2027-04-30",
+    "dias": 141,
+    "precio": 141.599,
+    "pago": 157.341,
+    "tna": 0.2878,
+    "tea": 0.3138,
+    "tem": 0.0227,
+    "tea_neta": 0.3093,
+    "tem_neta": 0.0224,
+    "volumen": 7011791867.0,
+    "desvio_tem_vs_vecinos": 0.00013
+   },
+   {
+    "ticker": "T31Y7",
+    "vto": "2027-05-31",
+    "dias": 172,
+    "precio": 132.851,
+    "pago": 151.563,
+    "tna": 0.2989,
+    "tea": 0.3226,
+    "tem": 0.0232,
+    "tea_neta": 0.319,
+    "tem_neta": 0.023,
+    "volumen": 338130836.0,
+    "desvio_tem_vs_vecinos": 0.00014
+   },
+   {
+    "ticker": "T30J7",
+    "vto": "2027-06-30",
+    "dias": 202,
+    "precio": 133.499,
+    "pago": 156.037,
+    "tna": 0.3051,
+    "tea": 0.3256,
+    "tem": 0.0234,
+    "tea_neta": 0.3225,
+    "tem_neta": 0.0232,
+    "volumen": 569660320.0
+   }
+  ],
+  "cer": [
+   {
+    "ticker": "TZXD6",
+    "vto": "2026-12-15",
+    "dias": 5,
+    "precio": 322.97,
+    "valor_tecnico": 323.337,
+    "tir_real": 0.0863,
+    "tea_fija_mismo_plazo": 0.2807,
+    "inflacion_breakeven_anual": 0.1789,
+    "inflacion_breakeven_mensual": 0.0136,
+    "volumen": 1990718653.0
+   },
+   {
+    "ticker": "X29E7",
+    "vto": "2027-01-29",
+    "dias": 50,
+    "precio": 107.179,
+    "valor_tecnico": 107.476,
+    "tir_real": 0.0204,
+    "tea_fija_mismo_plazo": 0.2945,
+    "inflacion_breakeven_anual": 0.2686,
+    "inflacion_breakeven_mensual": 0.0197,
+    "volumen": 1526774690.0
+   },
+   {
+    "ticker": "TZXM7",
+    "vto": "2027-03-31",
+    "dias": 111,
+    "precio": 240.05,
+    "valor_tecnico": 242.556,
+    "tir_real": 0.0347,
+    "tea_fija_mismo_plazo": 0.3033,
+    "inflacion_breakeven_anual": 0.2595,
+    "inflacion_breakeven_mensual": 0.0191,
+    "volumen": 158813329.0
+   },
+   {
+    "ticker": "TZXA7",
+    "vto": "2027-04-30",
+    "dias": 141,
+    "precio": 132.9,
+    "valor_tecnico": 134.438,
+    "tir_real": 0.0302,
+    "tea_fija_mismo_plazo": 0.3138,
+    "inflacion_breakeven_anual": 0.2753,
+    "inflacion_breakeven_mensual": 0.0202,
+    "volumen": 74047680.0
+   },
+   {
+    "ticker": "TZXY7",
+    "vto": "2027-05-31",
+    "dias": 172,
+    "precio": 130.15,
+    "valor_tecnico": 132.852,
+    "tir_real": 0.0446,
+    "tea_fija_mismo_plazo": 0.3226,
+    "inflacion_breakeven_anual": 0.2662,
+    "inflacion_breakeven_mensual": 0.0196,
+    "volumen": 97160126.0
+   },
+   {
+    "ticker": "TZX27",
+    "vto": "2027-06-30",
+    "dias": 202,
+    "precio": 426.7,
+    "valor_tecnico": 437.35,
+    "tir_real": 0.0456,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.2678,
+    "inflacion_breakeven_mensual": 0.0197,
+    "volumen": 19216365.0
+   },
+   {
+    "ticker": "TZXS7",
+    "vto": "2027-09-30",
+    "dias": 294,
+    "precio": 115.35,
+    "valor_tecnico": 121.207,
+    "tir_real": 0.0634,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.2466,
+    "inflacion_breakeven_mensual": 0.0183,
+    "volumen": 37358735.0
+   },
+   {
+    "ticker": "TZXO7",
+    "vto": "2027-10-29",
+    "dias": 323,
+    "precio": 104.55,
+    "valor_tecnico": 111.08,
+    "tir_real": 0.0709,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.2379,
+    "inflacion_breakeven_mensual": 0.0177,
+    "volumen": 2261036.0
+   },
+   {
+    "ticker": "TZXD7",
+    "vto": "2027-12-15",
+    "dias": 370,
+    "precio": 292.7,
+    "valor_tecnico": 323.337,
+    "tir_real": 0.1032,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.2016,
+    "inflacion_breakeven_mensual": 0.0152,
+    "volumen": 4327761.0
+   },
+   {
+    "ticker": "TZXM8",
+    "vto": "2028-03-31",
+    "dias": 477,
+    "precio": 104.95,
+    "valor_tecnico": 121.207,
+    "tir_real": 0.1165,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.1873,
+    "inflacion_breakeven_mensual": 0.0142,
+    "volumen": 11628050.0
+   },
+   {
+    "ticker": "TZX28",
+    "vto": "2028-06-30",
+    "dias": 568,
+    "precio": 367.5,
+    "valor_tecnico": 437.35,
+    "tir_real": 0.1183,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.1854,
+    "inflacion_breakeven_mensual": 0.0141,
+    "volumen": 70531352.0
+   },
+   {
+    "ticker": "TZXS8",
+    "vto": "2028-09-29",
+    "dias": 659,
+    "precio": 99.27,
+    "valor_tecnico": 121.207,
+    "tir_real": 0.1169,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.1868,
+    "inflacion_breakeven_mensual": 0.0142,
+    "volumen": 45404151.0
+   },
+   {
+    "ticker": "TZXD8",
+    "vto": "2028-12-15",
+    "dias": 736,
+    "precio": 89.0,
+    "valor_tecnico": 110.727,
+    "tir_real": 0.1144,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.1895,
+    "inflacion_breakeven_mensual": 0.0144,
+    "volumen": 3829509.0
+   },
+   {
+    "ticker": "TZXM9",
+    "vto": "2029-03-28",
+    "dias": 839,
+    "precio": 96.45,
+    "valor_tecnico": 121.207,
+    "tir_real": 0.1045,
+    "tea_fija_mismo_plazo": 0.3256,
+    "inflacion_breakeven_anual": 0.2002,
+    "inflacion_breakeven_mensual": 0.0151,
+    "volumen": 11045763.0
+   }
+  ],
+  "dollar_linked": [
+   {
+    "ticker": "D15E7",
+    "vto": "2027-01-15",
+    "dias": 36,
+    "precio": 161400.0,
+    "tir_usd_oficial": 0.0324,
+    "tea_fija_mismo_plazo": 0.2807,
+    "devaluacion_implicita_anual": 0.2405,
+    "a3500_breakeven_vto": 1653.87,
+    "techo_banda_vto": 2054.4,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.195,
+    "volumen": 2007222.0
+   },
+   {
+    "ticker": "D29E7",
+    "vto": "2027-01-29",
+    "dias": 50,
+    "precio": 160900.0,
+    "tir_usd_oficial": 0.0467,
+    "tea_fija_mismo_plazo": 0.2945,
+    "devaluacion_implicita_anual": 0.2368,
+    "a3500_breakeven_vto": 1666.91,
+    "techo_banda_vto": 2074.69,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.1965,
+    "volumen": 415181.0
+   },
+   {
+    "ticker": "D12M7",
+    "vto": "2027-03-12",
+    "dias": 92,
+    "precio": 160500.0,
+    "tir_usd_oficial": 0.0353,
+    "tea_fija_mismo_plazo": 0.2966,
+    "devaluacion_implicita_anual": 0.2524,
+    "a3500_breakeven_vto": 1713.6,
+    "techo_banda_vto": 2141.27,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.1997,
+    "volumen": 762.0
+   },
+   {
+    "ticker": "D31M7",
+    "vto": "2027-03-31",
+    "dias": 111,
+    "precio": 162000.0,
+    "tir_usd_oficial": -0.0019,
+    "tea_fija_mismo_plazo": 0.3033,
+    "devaluacion_implicita_anual": 0.3057,
+    "a3500_breakeven_vto": 1755.9,
+    "techo_banda_vto": 2170.02,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.1908,
+    "volumen": 4003.0
+   },
+   {
+    "ticker": "D10Y7",
+    "vto": "2027-05-10",
+    "dias": 151,
+    "precio": 161000.0,
+    "tir_usd_oficial": 0.0137,
+    "tea_fija_mismo_plazo": 0.3166,
+    "devaluacion_implicita_anual": 0.2989,
+    "a3500_breakeven_vto": 1804.05,
+    "techo_banda_vto": 2233.39,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.1922,
+    "volumen": 0.0
+   },
+   {
+    "ticker": "TZV27",
+    "vto": "2027-06-30",
+    "dias": 202,
+    "precio": 160800.0,
+    "tir_usd_oficial": 0.0125,
+    "tea_fija_mismo_plazo": 0.3256,
+    "devaluacion_implicita_anual": 0.3092,
+    "a3500_breakeven_vto": 1879.46,
+    "techo_banda_vto": 2316.42,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.1886,
+    "volumen": 1147.0
+   },
+   {
+    "ticker": "TZV28",
+    "vto": "2028-06-30",
+    "dias": 568,
+    "precio": 132900.0,
+    "tir_usd_oficial": 0.1353,
+    "tea_fija_mismo_plazo": 0.3256,
+    "devaluacion_implicita_anual": 0.1677,
+    "a3500_breakeven_vto": 2060.72,
+    "techo_banda_vto": 3007.65,
+    "techo_proyectado": true,
+    "be_vs_techo": -0.3148,
+    "volumen": 5224.0
+   }
+  ],
+  "usd": [
+   {
+    "ticker": "AO27",
+    "ley": "Arg",
+    "precio_usd": 103.35,
+    "tir": 0.0185,
+    "dur_mod": 0.85,
+    "vto": "2027-10-29",
+    "volumen_ars": 334998.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+   },
+   {
+    "ticker": "AL29",
+    "ley": "Arg",
+    "precio_usd": 52.57,
+    "tir": 0.1237,
+    "dur_mod": 1.1,
+    "vto": "2029-07-09",
+    "volumen_ars": 80321.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
+   },
+   {
+    "ticker": "AL30",
+    "ley": "Arg",
+    "precio_usd": 51.67,
+    "tir": 0.1507,
+    "dur_mod": 1.43,
+    "vto": "2030-07-10",
+    "volumen_ars": 32745765.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
+   },
+   {
+    "ticker": "AO28",
+    "ley": "Arg",
+    "precio_usd": 82.5,
+    "tir": 0.1835,
+    "dur_mod": 1.5,
+    "vto": "2028-10-31",
+    "volumen_ars": 887309.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+   },
+   {
+    "ticker": "AN29",
+    "ley": "Arg",
+    "precio_usd": 75.18,
+    "tir": 0.1874,
+    "dur_mod": 2.24,
+    "vto": "2029-11-30",
+    "volumen_ars": 184051.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Tomado del monitor de bonos; PENDIENTE de verificar contra prospecto."
+   },
+   {
+    "ticker": "AE38",
+    "ley": "Arg",
+    "precio_usd": 68.38,
+    "tir": 0.1505,
+    "dur_mod": 3.47,
+    "vto": "2038-01-09",
+    "volumen_ars": 447043.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Verificado contra cronogramas publicados (Rava, PPI, iProfesional) al 29/11/2026."
+   },
+   {
+    "ticker": "AL35",
+    "ley": "Arg",
+    "precio_usd": 64.99,
+    "tir": 0.1409,
+    "dur_mod": 4.41,
+    "vto": "2035-07-09",
+    "volumen_ars": 514447.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
+   },
+   {
+    "ticker": "AL41",
+    "ley": "Arg",
+    "precio_usd": 61.28,
+    "tir": 0.1387,
+    "dur_mod": 4.57,
+    "vto": "2041-07-09",
+    "volumen_ars": 95435.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
+   },
+   {
+    "ticker": "GD29",
+    "ley": "NY",
+    "precio_usd": 53.38,
+    "tir": 0.11,
+    "dur_mod": 1.12,
+    "vto": "2029-07-09",
+    "volumen_ars": 42807.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Tomado del monitor de bonos; consistente con 10 cuotas de 10% desde ene-2025 y cupón 1%."
+   },
+   {
+    "ticker": "GD30",
+    "ley": "NY",
+    "precio_usd": 53.47,
+    "tir": 0.1272,
+    "dur_mod": 1.48,
+    "vto": "2030-07-10",
+    "volumen_ars": 2335636.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Cronograma GD30 (inversoy.com.ar): 8% de amortización por cuota + interés step-up 0,75%/1,75%. Verificado 29/11/2026."
+   },
+   {
+    "ticker": "GD38",
+    "ley": "NY",
+    "precio_usd": 73.9,
+    "tir": 0.1289,
+    "dur_mod": 3.69,
+    "vto": "2038-01-09",
+    "volumen_ars": 143786.0,
+    "flujos_verificados": true,
+    "fuente_flujos": "Verificado contra cronogramas publicados (Rava, PPI, iProfesional) al 29/11/2026."
+   },
+   {
+    "ticker": "GD35",
+    "ley": "NY",
+    "precio_usd": 69.12,
+    "tir": 0.1271,
+    "dur_mod": 4.52,
+    "vto": "2035-07-09",
+    "volumen_ars": 1767468.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
+   },
+   {
+    "ticker": "GD41",
+    "ley": "NY",
+    "precio_usd": 65.53,
+    "tir": 0.1243,
+    "dur_mod": 4.78,
+    "vto": "2041-07-09",
+    "volumen_ars": 1879560.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
+   },
+   {
+    "ticker": "GD46",
+    "ley": "NY",
+    "precio_usd": 61.06,
+    "tir": 0.1114,
+    "dur_mod": 5.24,
+    "vto": "2046-07-09",
+    "volumen_ars": 36355.0,
+    "flujos_verificados": false,
+    "fuente_flujos": "Estructura verificada (cupón vigente y amortización); el step-up posterior es según condiciones de emisión, sin confirmar con fuente."
+   }
+  ]
+ },
+ "dolar_equilibrio": [
+  {
+   "dias": 30,
+   "fecha": "2027-01-09",
+   "tea_fija": 0.2807,
+   "techo_banda": 2045.76,
+   "techo_proyectado": true,
+   "mep_equilibrio": 1686.55,
+   "a3500_equilibrio": 1652.34,
+   "suba_dolar_que_empata": 0.0205,
+   "a3500_implicito_dl": {
+    "ticker": "D15E7",
+    "valor": 1653.87
+   }
+  },
+  {
+   "dias": 90,
+   "fecha": "2027-03-10",
+   "tea_fija": 0.2959,
+   "techo_banda": 2138.27,
+   "techo_proyectado": true,
+   "mep_equilibrio": 1761.68,
+   "a3500_equilibrio": 1725.95,
+   "suba_dolar_que_empata": 0.066,
+   "a3500_implicito_dl": {
+    "ticker": "D12M7",
+    "valor": 1713.6
+   }
+  },
+  {
+   "dias": 180,
+   "fecha": "2027-06-08",
+   "tea_fija": 0.3234,
+   "techo_banda": 2279.75,
+   "techo_proyectado": true,
+   "mep_equilibrio": 1897.49,
+   "a3500_equilibrio": 1859.01,
+   "suba_dolar_que_empata": 0.1482,
+   "a3500_implicito_dl": {
+    "ticker": "TZV27",
+    "valor": 1879.46
+   }
+  }
+ ],
+ "futuros_dolar": {
+  "fuente": "A3 Mercados (ex Matba Rofex), precio de ajuste",
+  "contratos": [
+   {
+    "ticker": "DLR/DIC26",
+    "fecha_dato": "2026-12-04",
+    "precio": 1640.5,
+    "volumen": 674454,
+    "interes_abierto": 2270286.0,
+    "tasa_implicita_a3": 16.8877,
+    "vto": "2026-12-31",
+    "dias": 27,
+    "devaluacion_implicita": 0.0132,
+    "tna_implicita": 0.1788,
+    "tea_implicita": 0.1944,
+    "tea_fija_mismo_plazo": 0.2807,
+    "usd_sintetico_periodo": 0.0052,
+    "usd_sintetico_anual": 0.0723,
+    "techo_banda_vto": 2032.88,
+    "techo_proyectado": false,
+    "vs_techo": -0.193
+   },
+   {
+    "ticker": "DLR/ENE27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1675.5,
+    "volumen": 556191,
+    "interes_abierto": 915194.0,
+    "tasa_implicita_a3": 21.9138,
+    "vto": "2027-01-29",
+    "dias": 56,
+    "devaluacion_implicita": 0.0348,
+    "tna_implicita": 0.2271,
+    "tea_implicita": 0.2501,
+    "tea_fija_mismo_plazo": 0.2939,
+    "usd_sintetico_periodo": 0.0053,
+    "usd_sintetico_anual": 0.035,
+    "techo_banda_vto": 2074.69,
+    "techo_proyectado": true,
+    "vs_techo": -0.1924,
+    "dl_comparable": {
+     "ticker": "D29E7",
+     "a3500_breakeven": 1666.91,
+     "futuro_vs_dl": 0.0052
+    }
+   },
+   {
+    "ticker": "DLR/FEB27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1710.5,
+    "volumen": 40332,
+    "interes_abierto": 280984.0,
+    "tasa_implicita_a3": 23.9913,
+    "vto": "2027-02-26",
+    "dias": 84,
+    "devaluacion_implicita": 0.0565,
+    "tna_implicita": 0.2453,
+    "tea_implicita": 0.2696,
+    "tea_fija_mismo_plazo": 0.2938,
+    "usd_sintetico_periodo": 0.0044,
+    "usd_sintetico_anual": 0.0191,
+    "techo_banda_vto": 2120.01,
+    "techo_proyectado": true,
+    "vs_techo": -0.1932
+   },
+   {
+    "ticker": "DLR/MAR27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1750.5,
+    "volumen": 8744,
+    "interes_abierto": 292058.0,
+    "tasa_implicita_a3": 24.9226,
+    "vto": "2027-03-31",
+    "dias": 117,
+    "devaluacion_implicita": 0.0812,
+    "tna_implicita": 0.2532,
+    "tea_implicita": 0.2757,
+    "tea_fija_mismo_plazo": 0.3054,
+    "usd_sintetico_periodo": 0.0074,
+    "usd_sintetico_anual": 0.0233,
+    "techo_banda_vto": 2170.02,
+    "techo_proyectado": true,
+    "vs_techo": -0.1933,
+    "dl_comparable": {
+     "ticker": "D31M7",
+     "a3500_breakeven": 1755.9,
+     "futuro_vs_dl": -0.0031
+    }
+   },
+   {
+    "ticker": "DLR/ABR27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1785.5,
+    "volumen": 8292,
+    "interes_abierto": 208461.0,
+    "tasa_implicita_a3": 25.1976,
+    "vto": "2027-04-30",
+    "dias": 147,
+    "devaluacion_implicita": 0.1028,
+    "tna_implicita": 0.2552,
+    "tea_implicita": 0.275,
+    "tea_fija_mismo_plazo": 0.3155,
+    "usd_sintetico_periodo": 0.0127,
+    "usd_sintetico_anual": 0.0318,
+    "techo_banda_vto": 2217.76,
+    "techo_proyectado": true,
+    "vs_techo": -0.1949,
+    "dl_comparable": {
+     "ticker": "D10Y7",
+     "a3500_breakeven": 1804.05,
+     "futuro_vs_dl": -0.0103
+    }
+   },
+   {
+    "ticker": "DLR/MAY27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1828.5,
+    "volumen": 856,
+    "interes_abierto": 163288.0,
+    "tasa_implicita_a3": 26.2487,
+    "vto": "2027-05-31",
+    "dias": 178,
+    "devaluacion_implicita": 0.1293,
+    "tna_implicita": 0.2652,
+    "tea_implicita": 0.2833,
+    "tea_fija_mismo_plazo": 0.3232,
+    "usd_sintetico_periodo": 0.0151,
+    "usd_sintetico_anual": 0.0311,
+    "techo_banda_vto": 2266.55,
+    "techo_proyectado": true,
+    "vs_techo": -0.1933
+   },
+   {
+    "ticker": "DLR/JUN27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1869.0,
+    "volumen": 1271,
+    "interes_abierto": 25174.0,
+    "tasa_implicita_a3": 26.8472,
+    "vto": "2027-06-30",
+    "dias": 208,
+    "devaluacion_implicita": 0.1544,
+    "tna_implicita": 0.2709,
+    "tea_implicita": 0.2865,
+    "tea_fija_mismo_plazo": 0.3256,
+    "usd_sintetico_periodo": 0.0172,
+    "usd_sintetico_anual": 0.0304,
+    "techo_banda_vto": 2316.42,
+    "techo_proyectado": true,
+    "vs_techo": -0.1932,
+    "dl_comparable": {
+     "ticker": "TZV27",
+     "a3500_breakeven": 1879.46,
+     "futuro_vs_dl": -0.0056
+    }
+   },
+   {
+    "ticker": "DLR/JUL27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1906.5,
+    "volumen": 1506,
+    "interes_abierto": 22569.0,
+    "tasa_implicita_a3": 27.0109,
+    "vto": "2027-07-30",
+    "dias": 238,
+    "devaluacion_implicita": 0.1775,
+    "tna_implicita": 0.2722,
+    "tea_implicita": 0.2848,
+    "tea_fija_mismo_plazo": 0.3256,
+    "usd_sintetico_periodo": 0.0206,
+    "usd_sintetico_anual": 0.0318,
+    "techo_banda_vto": 2365.72,
+    "techo_proyectado": true,
+    "vs_techo": -0.1941
+   },
+   {
+    "ticker": "DLR/AGO27",
+    "fecha_dato": "2026-12-04",
+    "precio": 1955.0,
+    "volumen": 69,
+    "interes_abierto": 61233.0,
+    "tasa_implicita_a3": 27.8543,
+    "vto": "2027-08-31",
+    "dias": 270,
+    "devaluacion_implicita": 0.2075,
+    "tna_implicita": 0.2805,
+    "tea_implicita": 0.2903,
+    "tea_fija_mismo_plazo": 0.3256,
+    "usd_sintetico_periodo": 0.0202,
+    "usd_sintetico_anual": 0.0274,
+    "techo_banda_vto": 2419.46,
+    "techo_proyectado": true,
+    "vs_techo": -0.192
+   },
+   {
+    "ticker": "DLR/SEP27",
+    "fecha_dato": "2026-12-04",
+    "precio": 2015.0,
+    "volumen": 112,
+    "interes_abierto": 5262.0,
+    "tasa_implicita_a3": 29.5723,
+    "vto": "2027-09-30",
+    "dias": 300,
+    "devaluacion_implicita": 0.2445,
+    "tna_implicita": 0.2975,
+    "tea_implicita": 0.3049,
+    "tea_fija_mismo_plazo": 0.3256,
+    "usd_sintetico_periodo": 0.013,
+    "usd_sintetico_anual": 0.0158,
+    "techo_banda_vto": 2472.69,
+    "techo_proyectado": true,
+    "vs_techo": -0.1851
+   },
+   {
+    "ticker": "DLR/OCT27",
+    "fecha_dato": "2026-12-04",
+    "precio": 2100.0,
+    "volumen": 3092,
+    "interes_abierto": 4177.0,
+    "tasa_implicita_a3": 32.7831,
+    "vto": "2027-10-29",
+    "dias": 329,
+    "devaluacion_implicita": 0.297,
+    "tna_implicita": 0.3295,
+    "tea_implicita": 0.3345,
+    "tea_fija_mismo_plazo": 0.3256,
+    "usd_sintetico_periodo": -0.006,
+    "usd_sintetico_anual": -0.0066,
+    "techo_banda_vto": 2523.54,
+    "techo_proyectado": true,
+    "vs_techo": -0.1678
+   },
+   {
+    "ticker": "DLR/NOV27",
+    "fecha_dato": "2026-12-04",
+    "precio": 2200.0,
+    "volumen": 117,
+    "interes_abierto": 4577.0,
+    "tasa_implicita_a3": 36.1145,
+    "vto": "2027-11-30",
+    "dias": 361,
+    "devaluacion_implicita": 0.3588,
+    "tna_implicita": 0.3628,
+    "tea_implicita": 0.3634,
+    "tea_fija_mismo_plazo": 0.3256,
+    "usd_sintetico_periodo": -0.0274,
+    "usd_sintetico_anual": -0.0277,
+    "techo_banda_vto": 2582.69,
+    "techo_proyectado": true,
+    "vs_techo": -0.1482
+   }
+  ],
+  "spot": {
+   "valor": 1619.0835,
+   "fuente": "A3500 del 2026-12-04 (BCRA)"
+  },
+  "costo_futuro_supuesto": 0.00121,
+  "costo_carry_estimado": 0.00252
+ },
+ "arbitrajes": [
+  {
+   "id": "canje",
+   "nombre": "CCL vs MEP (canje)",
+   "valor": 0.0586,
+   "costo_estimado": 0.0123,
+   "nota": "Comprar MEP y pasar a cable (o viceversa) con bonos: el canje es la diferencia; se pierde el costo de dos operaciones."
+  },
+  {
+   "id": "mep_oficial",
+   "nombre": "MEP vs oficial minorista",
+   "valor": 0.0046,
+   "costo_estimado": 0.0062,
+   "restriccion": "Restricción cruzada (Com. A 8336): quien compra dólar oficial no puede operar MEP/CCL por 90 días corridos, y viceversa.",
+   "nota": "El 'rulo' (comprar oficial y vender MEP) está bloqueado por la restricción cruzada de 90 días."
+  },
+  {
+   "id": "blue_mep",
+   "nombre": "Blue vs MEP",
+   "valor": 0.0045,
+   "nota": "Informal; no operable por canales regulados."
+  },
+  {
+   "id": "cripto_mep",
+   "nombre": "Cripto (USDT) vs MEP",
+   "valor": 0.0563,
+   "nota": "Incluye spreads de exchange y comisiones de on/off ramp, no modelados."
+  },
+  {
+   "id": "mep_entre_bonos",
+   "nombre": "MEP: comprar vía GD30, vender vía AL30 (puntas)",
+   "valor": -0.0003,
+   "costo_estimado": 0.0246,
+   "detalle": {
+    "compra": {
+     "AL30": 1653.44,
+     "GD30": 1652.64,
+     "AL29": 1654.08,
+     "GD29": 1654.18,
+     "AL35": 1654.92,
+     "GD35": 1655.72
+    },
+    "venta": {
+     "AL30": 1652.22,
+     "GD30": 1651.15,
+     "AL29": 1650.16,
+     "GD29": 1651.64,
+     "AL35": 1651.04,
+     "GD35": 1649.16
+    }
+   },
+   "nota": "Con precios de punta (compra en ask, venta en bid). Cuatro operaciones de bonos; positivo neto de costo solo si supera el costo estimado."
+  },
+  {
+   "id": "lecap_vs_pf",
+   "nombre": "LECAP T15E7 vs mejor plazo fijo 30d",
+   "valor": -0.0045,
+   "nota": "TEA neta de comisión LECAP 0.2638 vs PF BANCO BICA S.A. 0.2683. LECAP es negociable antes del vencimiento (con riesgo de precio); el PF no."
+  },
+  {
+   "id": "caucion_vs_mm",
+   "nombre": "Caución corta neta vs mejor money market",
+   "valor": -0.0055,
+   "nota": "La caución se cobra al vencimiento; el money market se rescata en el día."
+  },
+  {
+   "id": "ley_GD29/AL29",
+   "nombre": "Ley NY vs ley Arg GD29/AL29",
+   "valor": 0.0137,
+   "detalle": {
+    "par": "GD29/AL29",
+    "tir_gd": 0.11,
+    "tir_al": 0.1237,
+    "spread_al_menos_gd_pb": 137,
+    "precio_gd_sobre_al": 0.0154
+   },
+   "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
+  },
+  {
+   "id": "ley_GD30/AL30",
+   "nombre": "Ley NY vs ley Arg GD30/AL30",
+   "valor": 0.0235,
+   "detalle": {
+    "par": "GD30/AL30",
+    "tir_gd": 0.1272,
+    "tir_al": 0.1507,
+    "spread_al_menos_gd_pb": 235,
+    "precio_gd_sobre_al": 0.0348
+   },
+   "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
+  },
+  {
+   "id": "ley_GD35/AL35",
+   "nombre": "Ley NY vs ley Arg GD35/AL35",
+   "valor": 0.0138,
+   "detalle": {
+    "par": "GD35/AL35",
+    "tir_gd": 0.1271,
+    "tir_al": 0.1409,
+    "spread_al_menos_gd_pb": 138,
+    "precio_gd_sobre_al": 0.0635
+   },
+   "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
+  },
+  {
+   "id": "ley_GD38/AE38",
+   "nombre": "Ley NY vs ley Arg GD38/AE38",
+   "valor": 0.0216,
+   "detalle": {
+    "par": "GD38/AE38",
+    "tir_gd": 0.1289,
+    "tir_al": 0.1505,
+    "spread_al_menos_gd_pb": 216,
+    "precio_gd_sobre_al": 0.0807
+   },
+   "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
+  },
+  {
+   "id": "ley_GD41/AL41",
+   "nombre": "Ley NY vs ley Arg GD41/AL41",
+   "valor": 0.0144,
+   "detalle": {
+    "par": "GD41/AL41",
+    "tir_gd": 0.1243,
+    "tir_al": 0.1387,
+    "spread_al_menos_gd_pb": 144,
+    "precio_gd_sobre_al": 0.0694
+   },
+   "nota": "Spread de TIR AL - GD. Positivo = el ley local paga más por menor protección legal."
+  },
+  {
+   "id": "carry_DLR/DIC26",
+   "nombre": "Pesos a tasa fija + compra de futuro DLR/DIC26 (27 días)",
+   "valor": 0.0052,
+   "costo_estimado": 0.00252,
+   "nota": "Dólar sintético: rinde 0.0723 anual en dólares si se mantiene a vencimiento. Tasa fija 0.2807 TEA vs devaluación implícita del futuro 0.1944 TEA. El futuro exige garantías y ajusta diferencias diarias; si el dólar sube, hay que reponer margen."
+  },
+  {
+   "id": "carry_DLR/FEB27",
+   "nombre": "Pesos a tasa fija + compra de futuro DLR/FEB27 (84 días)",
+   "valor": 0.0044,
+   "costo_estimado": 0.00252,
+   "nota": "Dólar sintético: rinde 0.0191 anual en dólares si se mantiene a vencimiento. Tasa fija 0.2938 TEA vs devaluación implícita del futuro 0.2696 TEA. El futuro exige garantías y ajusta diferencias diarias; si el dólar sube, hay que reponer margen."
+  },
+  {
+   "id": "carry_DLR/MAY27",
+   "nombre": "Pesos a tasa fija + compra de futuro DLR/MAY27 (178 días)",
+   "valor": 0.0151,
+   "costo_estimado": 0.00252,
+   "nota": "Dólar sintético: rinde 0.0311 anual en dólares si se mantiene a vencimiento. Tasa fija 0.3232 TEA vs devaluación implícita del futuro 0.2833 TEA. El futuro exige garantías y ajusta diferencias diarias; si el dólar sube, hay que reponer margen."
+  },
+  {
+   "id": "fut_dl_DLR/ENE27",
+   "nombre": "Futuro DLR/ENE27 vs dollar linked D29E7",
+   "valor": 0.0052,
+   "nota": "Futuro 1675.5 vs A3500 de equilibrio del D29E7 1666.91. Positivo = el futuro paga más dólar que el que descuenta el bono (cubrirse con el DL es más barato)."
+  },
+  {
+   "id": "fut_dl_DLR/MAR27",
+   "nombre": "Futuro DLR/MAR27 vs dollar linked D31M7",
+   "valor": -0.0031,
+   "nota": "Futuro 1750.5 vs A3500 de equilibrio del D31M7 1755.9. Positivo = el futuro paga más dólar que el que descuenta el bono (cubrirse con el DL es más barato)."
+  },
+  {
+   "id": "fut_dl_DLR/ABR27",
+   "nombre": "Futuro DLR/ABR27 vs dollar linked D10Y7",
+   "valor": -0.0103,
+   "nota": "Futuro 1785.5 vs A3500 de equilibrio del D10Y7 1804.05. Positivo = el futuro paga más dólar que el que descuenta el bono (cubrirse con el DL es más barato)."
+  },
+  {
+   "id": "fut_dl_DLR/JUN27",
+   "nombre": "Futuro DLR/JUN27 vs dollar linked TZV27",
+   "valor": -0.0056,
+   "nota": "Futuro 1869.0 vs A3500 de equilibrio del TZV27 1879.46. Positivo = el futuro paga más dólar que el que descuenta el bono (cubrirse con el DL es más barato)."
+  }
+ ],
+ "ley_ny_vs_arg": [
+  {
+   "par": "GD29/AL29",
+   "tir_gd": 0.11,
+   "tir_al": 0.1237,
+   "spread_al_menos_gd_pb": 137,
+   "precio_gd_sobre_al": 0.0154
+  },
+  {
+   "par": "GD30/AL30",
+   "tir_gd": 0.1272,
+   "tir_al": 0.1507,
+   "spread_al_menos_gd_pb": 235,
+   "precio_gd_sobre_al": 0.0348
+  },
+  {
+   "par": "GD35/AL35",
+   "tir_gd": 0.1271,
+   "tir_al": 0.1409,
+   "spread_al_menos_gd_pb": 138,
+   "precio_gd_sobre_al": 0.0635
+  },
+  {
+   "par": "GD38/AE38",
+   "tir_gd": 0.1289,
+   "tir_al": 0.1505,
+   "spread_al_menos_gd_pb": 216,
+   "precio_gd_sobre_al": 0.0807
+  },
+  {
+   "par": "GD41/AL41",
+   "tir_gd": 0.1243,
+   "tir_al": 0.1387,
+   "spread_al_menos_gd_pb": 144,
+   "precio_gd_sobre_al": 0.0694
+  }
+ ],
+ "sin_config": [
+  "S16F7",
+  "S16L7"
+ ],
+ "cambios": {
+  "vs_fecha": "2026-12-08",
+  "mep": -4.44,
+  "ccl": -5.3,
+  "a3500": 0.0,
+  "tea_fija_30d": 0.0029,
+  "tea_fija_180d": 0.0101,
+  "riesgo_pais": -53
+ }
+}
