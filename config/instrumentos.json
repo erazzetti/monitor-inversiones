@@ -29,10 +29,6 @@
   },
   "cer": {
     "_unidad": "cero cupón, amortiza 100 VN ajustado por CER (rezago 10 días hábiles) / CER base",
-    "TZXD6": {
-      "vto": "2026-12-15",
-      "cer_base": 271.0476
-    },
     "X29E7": {
       "vto": "2027-01-29",
       "cer_base": 815.4345
@@ -138,7 +134,8 @@
         "piso": 683.41,
         "techo": 2032.88,
         "_nota": "techo publicado por BCRA; piso estimado (698,44 / 1,022)"
-      }
+      },
+      "2027-01-31": {"piso": 672.82, "techo": 2063.37, "_nota": "BCRA (bcra.gob.ar/regimen-de-bandas-cambiarias) publica hasta el último día hábil: 29/01/2027 piso 673,48, techo 2061,39. El valor al 31/01 extiende ese mismo sendero diario."}
     },
     "_proyeccion": "Más allá del último mes publicado se proyecta con el último IPC mensual (supuesto)."
   }
